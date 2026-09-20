@@ -214,7 +214,7 @@ export const ui = {
     "stack.description": "Technologies and tools I work with",
 
     // Certifications
-    "certifications.heading": "Certificaciones",
+    "certifications.heading": "Certifications",
     "certifications.description": "Continuous learning in development and security",
     "certifications.viewAriaLabelPrefix": "View certification for",
 

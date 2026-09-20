@@ -8,13 +8,19 @@ interface Props {
   description?: string;
   image?: string;
   type?: "website" | "article";
+  robots?: string;
+  publishDate?: string;
+  author?: string;
 }
 
 const {
   title = "Portfolio - Sebas.DevSec",
   description = "Portfolio personal de Sebastián - Desarrollador de Software y Ciberseguridad",
-  image = "/Portfolio/og-image.svg",
+  image = "/Portfolio/og-image.png",
   type = "website",
+  robots = "index, follow",
+  publishDate,
+  author = "Sebastián Villa",
 } = Astro.props;
 
 const currentLocale = Astro.currentLocale ?? "es";
@@ -30,44 +36,69 @@ const pathWithoutLocale = relativePath.startsWith("/en")
   ? relativePath.slice(3) || "/"
   : relativePath || "/";
 
-const cleanPath = pathWithoutLocale === "/" ? "" : pathWithoutLocale;
-const esUrl = new URL(`${base}${cleanPath ? cleanPath : "/"}`, siteUrl);
-const enUrl = new URL(`${base}/en${cleanPath}`, siteUrl);
+// Ensure trailing slashes match Astro directory output format
+const cleanPath = pathWithoutLocale === "/" ? "/" : (pathWithoutLocale.endsWith("/") ? pathWithoutLocale : `${pathWithoutLocale}/`);
+const esUrl = new URL(`${base}${cleanPath}`, siteUrl);
+const enUrl = new URL(`${base}/en${cleanPath === "/" ? "/" : cleanPath}`, siteUrl);
+
+const jsonGraph: any[] = [
+  {
+    "@type": "Person",
+    "@id": "https://sebastianvillac.github.io/Portfolio/#person",
+    "name": "Sebastián Villa",
+    "jobTitle": "Software Developer & Cybersecurity Enthusiast",
+    "url": "https://sebastianvillac.github.io/Portfolio/",
+    "image": new URL("/Portfolio/og-image.png", siteUrl).href,
+    "sameAs": [
+      "https://github.com/SebastianVillaC",
+      "https://www.linkedin.com/in/sebastian-villa-c/"
+    ],
+    "knowsAbout": [
+      "Software Development",
+      "Cybersecurity",
+      "Backend Architecture",
+      "Web Security",
+      "DevSecOps",
+      "TypeScript",
+      "Astro",
+      "Python"
+    ]
+  },
+  {
+    "@type": "WebSite",
+    "@id": "https://sebastianvillac.github.io/Portfolio/#website",
+    "url": "https://sebastianvillac.github.io/Portfolio/",
+    "name": "Sebas.DevSec",
+    "description": description,
+    "inLanguage": [currentLocale]
+  }
+];
+
+if (type === "article") {
+  jsonGraph.push({
+    "@type": "BlogPosting",
+    "@id": `${canonicalURL.href}#article`,
+    "headline": title,
+    "description": description,
+    "url": canonicalURL.href,
+    "datePublished": publishDate,
+    "author": {
+      "@type": "Person",
+      "name": author,
+      "url": "https://sebastianvillac.github.io/Portfolio/"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Sebastián Villa"
+    },
+    "image": socialImageURL.href,
+    "inLanguage": currentLocale
+  });
+}
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": "https://sebastianvillac.github.io/Portfolio/#person",
-      "name": "Sebastián Villa",
-      "jobTitle": "Software Developer & Cybersecurity Enthusiast",
-      "url": "https://sebastianvillac.github.io/Portfolio/",
-      "image": socialImageURL.href,
-      "sameAs": [
-        "https://github.com/SebastianVillaC",
-        "https://www.linkedin.com/in/sebastian-villa-c/"
-      ],
-      "knowsAbout": [
-        "Software Development",
-        "Cybersecurity",
-        "Backend Architecture",
-        "Web Security",
-        "DevSecOps",
-        "TypeScript",
-        "Astro",
-        "Python"
-      ]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://sebastianvillac.github.io/Portfolio/#website",
-      "url": "https://sebastianvillac.github.io/Portfolio/",
-      "name": "Sebas.DevSec",
-      "description": description,
-      "inLanguage": [currentLocale]
-    }
-  ]
+  "@graph": jsonGraph
 };
 ---
 
@@ -110,8 +141,8 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
-    <meta name="author" content="Sebastián Villa" />
-    <meta name="robots" content="index, follow" />
+    <meta name="author" content={author} />
+    <meta name="robots" content={robots} />
 
     <!-- Open Graph / Facebook / LinkedIn -->
     <meta property="og:type" content={type} />
@@ -119,6 +150,9 @@ const jsonLd = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={socialImageURL} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:site_name" content="Sebas.DevSec" />
     <meta property="og:locale" content={currentLocale === "es" ? "es_ES" : "en_US"} />
 
@@ -128,6 +162,7 @@ const jsonLd = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageURL} />
+    <meta name="twitter:image:alt" content={title} />
 
     <!-- Google Fonts (Inter + JetBrains Mono) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
