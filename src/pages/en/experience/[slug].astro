@@ -1,0 +1,17 @@
+---
+import { getCollection } from "astro:content";
+import ExperienceDetail from "../../../components/ExperienceDetail.astro";
+import { entrySlug } from "../../../utils/content";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("timeline", (entry) => entry.data.lang === "en");
+  return entries.map((entry) => ({
+    params: { slug: entrySlug(entry.id) },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+---
+
+<ExperienceDetail entry={entry} />

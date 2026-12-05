@@ -1,0 +1,171 @@
+---
+/**
+ * Shared layout for long-form detail pages (projects and experience).
+ * Main column on the left, a sticky "fact sheet" aside on the right (lg+).
+ */
+import BaseLayout from "./BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { getLang, useTranslations } from "../i18n/utils";
+
+interface Fact {
+  label: string;
+  value: string;
+}
+
+interface DetailLink {
+  label: string;
+  url: string;
+  kind?: "repo" | "demo" | "external";
+}
+
+interface Props {
+  title: string;
+  description: string;
+  subtitle?: string;
+  backHref: string;
+  backLabel: string;
+  backCrumb: string;
+  facts: Fact[];
+  tech?: string[];
+  links?: DetailLink[];
+}
+
+const {
+  title,
+  description,
+  subtitle,
+  backHref,
+  backLabel,
+  backCrumb,
+  facts,
+  tech = [],
+  links = [],
+} = Astro.props;
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const contactHref = lang === "en" ? "/Portfolio/en/#contact" : "/Portfolio/#contact";
+---
+
+<BaseLayout title={`${title} | Sebas.DevSec`} description={description}>
+  <Header />
+
+  <main id="main-content" class="px-6 py-12 md:py-20 max-w-6xl mx-auto flex-1">
+    <div class="mb-10" data-reveal>
+      <a
+        href={backHref}
+        class="inline-flex items-center gap-2 text-xs font-mono text-(--text-secondary) hover:text-(--accent-cyan) transition-colors"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        <span>{backCrumb}</span>
+      </a>
+    </div>
+
+    <header class="pb-10 mb-12 border-b border-(--border-color) space-y-5" data-reveal>
+      <div class="flex flex-wrap items-center gap-2">
+        <slot name="badges" />
+      </div>
+
+      <h1 class="text-[clamp(2rem,1.5rem+2vw,3rem)] font-extrabold tracking-tight leading-tight">
+        {title}
+      </h1>
+
+      {subtitle && (
+        <p class="text-sm font-mono text-(--text-muted)">{subtitle}</p>
+      )}
+
+      <p class="text-base md:text-lg text-(--text-secondary) leading-relaxed max-w-3xl whitespace-pre-line">
+        {description}
+      </p>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_19rem] gap-12 lg:gap-16">
+      <div class="min-w-0 space-y-14" data-reveal>
+        <slot />
+      </div>
+
+      <aside class="lg:sticky lg:top-24 self-start" data-reveal>
+        <div class="rounded-xl border border-(--border-color) bg-(--bg-secondary)/60 p-6 space-y-6">
+          <h2 class="text-xs font-mono font-semibold uppercase tracking-wider text-(--text-muted)">
+            {t("detail.factSheet")}
+          </h2>
+
+          <dl class="space-y-4">
+            {facts.map((fact) => (
+              <div>
+                <dt class="text-xs font-mono uppercase tracking-wide text-(--text-muted)">{fact.label}</dt>
+                <dd class="text-sm text-(--text-primary) mt-1">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          {tech.length > 0 && (
+            <div class="pt-5 border-t border-(--border-color)">
+              <h3 class="text-xs font-mono uppercase tracking-wide text-(--text-muted) font-normal mb-3">
+                {t("detail.tech")}
+              </h3>
+              <ul class="flex flex-wrap gap-1.5">
+                {tech.map((item) => (
+                  <li class="px-2.5 py-1 rounded-md bg-(--bg-primary) border border-(--border-color) text-xs font-mono text-(--text-secondary)">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {links.length > 0 && (
+            <div class="pt-5 border-t border-(--border-color) space-y-2">
+              <h3 class="text-xs font-mono uppercase tracking-wide text-(--text-muted) font-normal mb-3">
+                {t("detail.links")}
+              </h3>
+              {links.map((link) => (
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class={`btn ${link.kind === "demo" ? "btn-primary" : "btn-secondary"} w-full px-4 py-2.5 text-xs font-semibold`}
+                >
+                  {link.kind === "repo" ? (
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                    </svg>
+                  ) : (
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  )}
+                  <span>{link.label}</span>
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      </aside>
+    </div>
+
+    <nav
+      class="mt-20 pt-8 border-t border-(--border-color) flex flex-col sm:flex-row items-center justify-between gap-4"
+      aria-label={backLabel}
+      data-reveal
+    >
+      <a href={backHref} class="btn btn-secondary px-5 py-2.5 text-xs font-mono">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        <span>{backLabel}</span>
+      </a>
+      <a href={contactHref} class="btn btn-soft px-5 py-2.5 text-xs font-mono font-semibold">
+        <span>{t("detail.contactCta")}</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+      </a>
+    </nav>
+  </main>
+
+  <Footer />
+</BaseLayout>

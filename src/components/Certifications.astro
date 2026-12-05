@@ -6,10 +6,9 @@ import { getLang, useTranslations } from "../i18n/utils";
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 
-const certifications = await getCollection(
-  "certifications",
-  (entry) => entry.data.lang === lang,
-);
+const certifications = (
+  await getCollection("certifications", (entry) => entry.data.lang === lang)
+).sort((a, b) => b.data.year - a.data.year);
 ---
 <section id="certifications" class="border-b border-(--border-color)">
   <div class="max-w-7xl mx-auto px-6 py-16 md:py-24">
@@ -22,7 +21,7 @@ const certifications = await getCollection(
     </header>
 
     <div
-      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 place-items-center md:place-items-stretch"
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 place-items-center md:place-items-stretch"
     >
       {certifications.map((cert, index) => (
         <CertificationCard certification={cert} delay={index * 100} />

@@ -31,10 +31,17 @@ export const ui = {
     "theme.switchToDark": "Cambiar a tema oscuro",
 
     // Hero
-    "hero.status": "Disponible para nuevos proyectos",
-    "hero.title": "Software Developer & Cybersecurity Enthusiast",
+    "hero.status": "Disponible desde enero de 2027",
+    "hero.titleLine1": "Desarrollador de Software",
+    "hero.titleLine2": "y entusiasta de la ciberseguridad",
     "hero.description":
-      "Desarrollo aplicaciones seguras, modernas y escalables, combinando buenas prácticas de desarrollo con principios de ciberseguridad.",
+      "Desarrollo aplicaciones web e internas y backends con arquitectura limpia, pruebas automatizadas, CI/CD y observabilidad. Hoy investigo la explicabilidad de modelos de lenguaje (LLM) en el ITM, y la ciberseguridad es mi otro gran interés.",
+    "hero.actionsAriaLabel": "Acciones principales",
+
+    // Terminal del hero
+    "terminal.now1": "Joven Investigador @ ITM · explicabilidad de LLM",
+    "terminal.now2": "Ingeniería de Sistemas (en curso) @ ITM",
+    "terminal.observability": "Observabilidad",
     "hero.ctaProjects": "Ver proyectos",
     "hero.ctaContact": "Contactarme",
 
@@ -42,20 +49,45 @@ export const ui = {
     "about.heading": "Sobre mí",
     "about.imageAlt": "Imagen Sebastian Villa - Sobre mí",
     "about.paragraph":
-      "Desarrollador de software con experiencia en el desarrollo de aplicaciones web e internas, orientado a la creación de soluciones que aportan a la mejora de procesos y al uso eficiente de los sistemas de información.\n\nHe trabajado en entornos corporativos colaborando con equipos de tecnología en análisis, desarrollo y soporte de aplicaciones. Actualmente curso la carrera de Ingeniería de Sistemas en el ITM, complementando mi formación como Tecnólogo en Desarrollo de Software.\n\nAdicionalmente, mantengo un interés constante por la ciberseguridad, especialmente en el análisis de vulnerabilidades y la aplicación de principios de desarrollo seguro.",
-    "about.stat1Value": "2+",
-    "about.stat1Label": "Años de experiencia",
-    "about.stat2Value": "10+",
-    "about.stat2Label": "Proyectos completados",
+      "Soy desarrollador de software en Medellín, con experiencia en aplicaciones web e internas, automatización de procesos y soporte a aplicaciones empresariales. En P&G desarrollé aplicaciones internas y automatizaciones, y apoyé la administración de accesos en Active Directory y la adopción de buenas prácticas de ciberseguridad alineadas con CISSP.\n\nHoy soy Joven Investigador en el ITM, donde estudio la explicabilidad de modelos de lenguaje (LLM) aplicados a texto clínico mediante métodos de atribución de características. En paralelo construyo proyectos con TypeScript (NestJS, React, Next.js) y Java (Spring Boot): microservicios orientados a eventos con Kafka, observabilidad con OpenTelemetry y Grafana, y CI/CD con GitHub Actions y Docker.\n\nSoy Tecnólogo en Desarrollo de Software y estudiante de Ingeniería de Sistemas en el ITM. Me interesa la ciberseguridad, en especial el análisis de vulnerabilidades y la seguridad ofensiva, que practico en laboratorios de TryHackMe y Hack The Box. Hablo español (nativo) e inglés (intermedio, B1).",
+    "about.stat1Value": "2",
+    "about.stat1Label": "Roles profesionales: P&G e ITM",
+    "about.stat2Value": "450+ h",
+    "about.stat2Label": "De formación complementaria certificada",
 
     // Trayectoria / Timeline
     "timeline.heading": "Trayectoria & Experiencia",
-    "timeline.description": "Hitos académicos, formación continua y experiencia técnica real",
+    "timeline.description": "Trabajos y estudios profesionales. Haz clic en cada uno para ver el detalle completo.",
+    "timeline.legendWork": "Trabajo",
+    "timeline.legendStudy": "Estudios",
+    "timeline.viewDetails": "Ver detalle",
+    "timeline.typeWork": "Experiencia profesional",
+    "timeline.typeStudy": "Estudios profesionales",
+
+    // Páginas de detalle (proyectos y experiencias)
+    "detail.factSheet": "Ficha",
+    "detail.role": "Rol",
+    "detail.period": "Periodo",
+    "detail.location": "Ubicación",
+    "detail.status": "Estado",
+    "detail.category": "Categoría",
+    "detail.organization": "Organización",
+    "detail.institution": "Institución",
+    "detail.tech": "Tecnologías y herramientas",
+    "detail.links": "Enlaces",
+    "detail.contactCta": "¿Hablamos? Contáctame",
+    "experience.backToTimeline": "Volver a la trayectoria",
+    "experience.responsibilitiesWork": "Responsabilidades",
+    "experience.responsibilitiesStudy": "Formación y actividades",
+    "experience.contributions": "Aportes y logros",
+    "experience.areas": "Áreas",
+    "experience.relatedProjects": "Proyectos relacionados",
+    "experience.viewProject": "Ver proyecto",
 
     // Contacto
     "contact.heading": "Contacto",
     "contact.description":
-      "Si te interesa colaborar, tienes alguna pregunta o quieres ponerte en contacto conmigo, puedes encontrarme en:",
+      "Estoy en Medellín, Colombia, y disponible desde enero de 2027. Si te interesa colaborar, tienes alguna pregunta o quieres ponerte en contacto conmigo, puedes encontrarme en:",
     "contact.emailAriaLabel": "Enviar Email",
     "contact.emailLabel": "Email",
     "contact.githubAriaLabel": "Ver perfil de GitHub",
@@ -71,7 +103,8 @@ export const ui = {
     "footer.and": "y",
 
     // Proyectos
-    "projects.heading": "Proyectos",
+    "projects.heading": "Proyectos destacados",
+    "projects.description": "Aplicaciones full stack, microservicios orientados a eventos y observabilidad, de proyectos personales y académicos.",
     "projects.viewAll": "Ver todos los proyectos",
     "projects.techLabel": "Tecnologías:",
     "projects.repoAriaLabel": "Ver repositorio en GitHub",
@@ -79,7 +112,7 @@ export const ui = {
     "projects.demoAriaLabel": "Ver demo en vivo",
     "projects.demoLabel": "Demo en vivo",
     "projects.allTitle": "Catálogo de Proyectos",
-    "projects.allSubtitle": "Explora mis proyectos desarrollados con estándares modernos y buenas prácticas.",
+    "projects.allSubtitle": "Proyectos personales y académicos: aplicaciones full stack, arquitectura de microservicios, observabilidad y CI/CD.",
     "projects.searchPlaceholder": "Buscar por nombre o tecnología...",
     "projects.filterAll": "Todos",
     "projects.filterCyber": "Ciberseguridad",
@@ -90,16 +123,18 @@ export const ui = {
     "projects.viewDetails": "Ver detalle completo",
     "projects.backToProjects": "Volver a proyectos",
     "projects.overview": "Descripción General",
-    "projects.securityFeatures": "Enfoque de Seguridad",
+    "projects.securityFeatures": "Enfoque de seguridad",
+    "projects.highlightsHeading": "Puntos clave",
+    "projects.featuredProject": "Proyecto destacado",
     "projects.architecture": "Arquitectura y Tecnologías",
 
     // Stack
     "stack.heading": "Stack Tecnológico",
-    "stack.description": "Tecnologías y herramientas que domino",
+    "stack.description": "Tecnologías que he usado en proyectos, trabajo e investigación. Donde aplica, indico el nivel.",
 
     // Certificaciones
     "certifications.heading": "Certificaciones",
-    "certifications.description": "Formación continua en desarrollo y seguridad",
+    "certifications.description": "Formación complementaria en ciberseguridad, redes y desarrollo de software",
     "certifications.viewAriaLabelPrefix": "Ver certificación de",
 
     // Blog / Writeups
@@ -147,10 +182,17 @@ export const ui = {
     "theme.switchToDark": "Switch to dark theme",
 
     // Hero
-    "hero.status": "Available for new opportunities",
-    "hero.title": "Software Developer & Cybersecurity Enthusiast",
+    "hero.status": "Available from January 2027",
+    "hero.titleLine1": "Software Developer",
+    "hero.titleLine2": "& Cybersecurity Enthusiast",
     "hero.description":
-      "I build secure, modern, and scalable applications, combining solid development practices with cybersecurity principles.",
+      "I build web and internal applications and backends with clean architecture, automated testing, CI/CD and observability. I currently research the explainability of large language models (LLMs) at ITM, and cybersecurity is my other big interest.",
+    "hero.actionsAriaLabel": "Main actions",
+
+    // Hero terminal
+    "terminal.now1": "Junior Researcher @ ITM · LLM explainability",
+    "terminal.now2": "Systems Engineering (in progress) @ ITM",
+    "terminal.observability": "Observability",
     "hero.ctaProjects": "View projects",
     "hero.ctaContact": "Contact me",
 
@@ -158,20 +200,45 @@ export const ui = {
     "about.heading": "About me",
     "about.imageAlt": "Picture of Sebastian Villa - About me",
     "about.paragraph":
-      "Software developer experienced in building web and internal applications, focused on creating solutions that enhance operational processes and information system efficiency.\n\nI have worked in corporate environments collaborating with technology teams in application analysis, development, and support. I am currently pursuing a degree in Systems Engineering at ITM, complementing my background as a Software Development Technologist.\n\nAdditionally, I maintain a constant passion for cybersecurity, particularly in vulnerability analysis and secure development principles.",
-    "about.stat1Value": "2+",
-    "about.stat1Label": "Years of experience",
-    "about.stat2Value": "10+",
-    "about.stat2Label": "Completed projects",
+      "I'm a software developer based in Medellín, with experience in web and internal applications, process automation and enterprise application support. At P&G I built internal applications and automations, and supported user access management in Active Directory and the adoption of cybersecurity good practices aligned with CISSP.\n\nI'm currently a Junior Researcher at ITM, where I study the explainability of large language models (LLMs) applied to clinical text using feature attribution methods. Alongside that, I build projects with TypeScript (NestJS, React, Next.js) and Java (Spring Boot): event-driven microservices with Kafka, observability with OpenTelemetry and Grafana, and CI/CD with GitHub Actions and Docker.\n\nI hold a Technology Degree in Software Development and I'm studying Systems Engineering at ITM. I'm interested in cybersecurity, especially vulnerability analysis and offensive security, which I practice in TryHackMe and Hack The Box labs. I speak Spanish (native) and English (intermediate, B1).",
+    "about.stat1Value": "2",
+    "about.stat1Label": "Professional roles: P&G and ITM",
+    "about.stat2Value": "450+ h",
+    "about.stat2Label": "Of certified continuing education",
 
     // Timeline
     "timeline.heading": "Trajectory & Experience",
-    "timeline.description": "Academic background, continuous learning and technical milestones",
+    "timeline.description": "Professional work and studies. Click on each one to see the full details.",
+    "timeline.legendWork": "Work",
+    "timeline.legendStudy": "Studies",
+    "timeline.viewDetails": "View details",
+    "timeline.typeWork": "Professional experience",
+    "timeline.typeStudy": "Professional studies",
+
+    // Detail pages (projects and experience)
+    "detail.factSheet": "Fact sheet",
+    "detail.role": "Role",
+    "detail.period": "Period",
+    "detail.location": "Location",
+    "detail.status": "Status",
+    "detail.category": "Category",
+    "detail.organization": "Organization",
+    "detail.institution": "Institution",
+    "detail.tech": "Technologies and tools",
+    "detail.links": "Links",
+    "detail.contactCta": "Let's talk? Get in touch",
+    "experience.backToTimeline": "Back to timeline",
+    "experience.responsibilitiesWork": "Responsibilities",
+    "experience.responsibilitiesStudy": "Training and activities",
+    "experience.contributions": "Contributions and achievements",
+    "experience.areas": "Areas",
+    "experience.relatedProjects": "Related projects",
+    "experience.viewProject": "View project",
 
     // Contact
     "contact.heading": "Contact",
     "contact.description":
-      "If you're interested in collaborating, have a question, or just want to get in touch, you can find me here:",
+      "I'm based in Medellín, Colombia, and available from January 2027. If you're interested in collaborating, have a question, or just want to get in touch, you can find me here:",
     "contact.emailAriaLabel": "Send an email",
     "contact.emailLabel": "Email",
     "contact.githubAriaLabel": "View GitHub profile",
@@ -188,6 +255,7 @@ export const ui = {
 
     // Projects
     "projects.heading": "Featured Projects",
+    "projects.description": "Full stack applications, event-driven microservices and observability, from personal and academic projects.",
     "projects.viewAll": "View all projects",
     "projects.techLabel": "Technologies:",
     "projects.repoAriaLabel": "View repository on GitHub",
@@ -195,7 +263,7 @@ export const ui = {
     "projects.demoAriaLabel": "View live demo",
     "projects.demoLabel": "Live Demo",
     "projects.allTitle": "Projects Catalog",
-    "projects.allSubtitle": "Explore secure development projects, custom tools, and backend architectures.",
+    "projects.allSubtitle": "Personal and academic projects: full stack applications, microservices architecture, observability and CI/CD.",
     "projects.searchPlaceholder": "Search by name or technology...",
     "projects.filterAll": "All",
     "projects.filterCyber": "Cybersecurity",
@@ -206,16 +274,18 @@ export const ui = {
     "projects.viewDetails": "View full details",
     "projects.backToProjects": "Back to projects",
     "projects.overview": "Overview",
-    "projects.securityFeatures": "Security Highlights",
+    "projects.securityFeatures": "Security approach",
+    "projects.highlightsHeading": "Key highlights",
+    "projects.featuredProject": "Featured project",
     "projects.architecture": "Architecture & Technologies",
 
     // Stack
     "stack.heading": "Tech Stack",
-    "stack.description": "Technologies and tools I work with",
+    "stack.description": "Technologies I've used in projects, work and research. Levels are noted where relevant.",
 
     // Certifications
     "certifications.heading": "Certifications",
-    "certifications.description": "Continuous learning in development and security",
+    "certifications.description": "Continuing education in cybersecurity, networking and software development",
     "certifications.viewAriaLabelPrefix": "View certification for",
 
     // Blog / Writeups

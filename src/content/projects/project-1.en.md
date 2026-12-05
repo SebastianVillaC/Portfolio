@@ -2,32 +2,32 @@
 lang: "en"
 title: "Personal DevSec Portfolio"
 description: |
-    High-performance personal website built with Astro, TypeScript, and Tailwind CSS.
-    Focused on accessibility, bilingual i18n architecture, blazing-fast load times, and automated CI/CD deployment to GitHub Pages.
-tech: ["Astro", "Tailwind CSS v4", "TypeScript", "i18n", "CI/CD"]
+    Personal website built with Astro, TypeScript and Tailwind CSS.
+    Bilingual (Spanish / English), with accessible dark and light themes and automated deployment to GitHub Pages.
+tech: ["Astro", "Tailwind CSS v4", "TypeScript", "i18n", "GitHub Actions"]
 category: "fullstack"
-featured: true
+featured: false
+order: 4
+role: "Personal project"
 highlights:
-  - "Ultra-fast static component architecture with zero unnecessary client-side JavaScript."
-  - "Native bilingual support (Spanish / English) with prefix-based routing and state preservation."
-  - "100/100 Lighthouse score across Performance, Accessibility, Best Practices, and SEO."
+  - "100% static site generated with Astro, shipping very little client-side JavaScript."
+  - "Native bilingual support (Spanish / English) with URL prefix-based routing."
+  - "Markdown content with Content Collections validated by Zod schemas at build time."
+  - "Dark and light themes with a palette reworked for WCAG AA contrast in both."
 securityFeatures:
-  - "100% Static Site Generation (SSG) eliminating traditional server-side attack vectors."
-  - "Secure external link attributes `rel='noopener noreferrer'` preventing reverse tabnabbing vulnerabilities."
-  - "Strict metadata sanitization and JSON-LD schema generation preventing XSS injections."
+  - "100% Static Site Generation (SSG): no application server or database exposed."
+  - "External links with `rel='noopener noreferrer'` to prevent reverse tabnabbing."
 github: "https://github.com/SebastianVillaC/Portfolio"
 demo: "https://sebastianvillac.github.io/Portfolio/"
 ---
 
-## 🎯 Project Goal and Vision
+## Project goal and vision
 
-The primary goal of this project was to design and engineer a modular, high-performance digital showcase representing the intersection of **modern software development** and **defensive cybersecurity principles**.
+The goal of this project was to build a professional, modular and lightweight digital presence that reflects the intersection of **software development** and **cybersecurity principles**.
 
-Rather than relying on heavy SPA frameworks or pre-made templates, this portfolio leverages **Astro component islands**, shipping minimal JavaScript to the client while maximizing rendering performance.
+Rather than a pre-made template or a heavy SPA, the portfolio relies on **Astro's static generation**: pages are rendered at build time and the client only receives the JavaScript it really needs (theme, mobile menu, filters and animations).
 
----
-
-## 🏗️ Technical Architecture
+## Technical architecture
 
 ```
 Portfolio Architecture:
@@ -40,13 +40,13 @@ Portfolio Architecture:
 └── .github/workflows/deploy.yml (Automated CI/CD pipeline for GitHub Pages)
 ```
 
-### Key Engineering Decisions:
+### Key engineering decisions
 
-1. **Native Internationalization (i18n):**
-   Clean routing via Astro i18n backed by a typed dictionary (`src/i18n/ui.ts`), ensuring consistent UI strings and accessibility.
+1. **Native internationalization (i18n):**
+   Bilingual routing with Astro i18n and a centralized dictionary (`src/i18n/ui.ts`) for every static UI string.
 
-2. **Tailwind CSS v4 with Semantic Design Variables:**
-   Powered by the new Tailwind v4 engine in Vite with CSS custom properties supporting smooth dark/light mode toggling without flash of unstyled content (*FOUC*).
+2. **Tailwind CSS v4 with design variables:**
+   The Tailwind v4 engine running in Vite, with semantic CSS custom properties for the dark and light themes. The theme is applied before first paint to avoid a flash of unstyled content (*FOUC*).
 
-3. **Strict Content Collections:**
-   Markdown-driven content strictly validated at build time by Zod schemas to ensure rock-solid data integrity.
+3. **Typed Content Collections:**
+   Projects, certifications, stack, timeline and blog live in Markdown, validated by Zod schemas at build time: a missing or mistyped field breaks the build instead of reaching production.

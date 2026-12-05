@@ -1,17 +1,92 @@
 ---
-import { getCollection } from "astro:content";
+/**
+ * Two-lane, time-proportional timeline.
+ * Work (violet) on the left lane, studies (amber) on the right lane.
+ * One grid row per month, newest month at the top, so periods that ran
+ * at the same time sit side by side.
+ */
+import { getCollection, type CollectionEntry } from "astro:content";
 import { getLang, useTranslations } from "../i18n/utils";
+import { entrySlug, rangeOf, type MonthRange } from "../utils/content";
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 
-const entries = await getCollection("timeline", (entry) => entry.data.lang === lang);
-entries.sort((a, b) => a.data.order - b.data.order);
+interface Item {
+  entry: CollectionEntry<"timeline">;
+  slug: string;
+  isWork: boolean;
+  range: MonthRange;
+  visualEnd: number;
+}
+
+const items: Item[] = (await getCollection("timeline", (e) => e.data.lang === lang))
+  .map((entry) => {
+    const range = rangeOf(entry.data.start, entry.data.end);
+    return {
+      entry,
+      slug: entrySlug(entry.id),
+      isWork: entry.data.type === "experience",
+      range,
+      visualEnd: range.end,
+    };
+  })
+  .sort((a, b) => b.range.end - a.range.end || b.range.start - a.range.start);
+
+const work = items.filter((i) => i.isWork);
+const studies = items.filter((i) => !i.isWork);
+
+// Within a lane, an older period that touches the next one is drawn one
+// month shorter so the two bars/cards never share a row.
+for (const lane of [work, studies]) {
+  for (let i = 1; i < lane.length; i++) {
+    const newer = lane[i - 1];
+    const older = lane[i];
+    if (older.visualEnd >= newer.range.start) older.visualEnd = newer.range.start - 1;
+  }
+}
+
+const top = Math.max(...items.map((i) => i.range.end));
+const bottom = Math.min(...items.map((i) => i.range.start));
+const rowCount = top - bottom + 1;
+const rowOf = (month: number) => top - month + 1;
+const rowSpan = (start: number, end: number) => `${rowOf(end)} / ${rowOf(start) + 1}`;
+
+// Year labels at the most recent visible month of each year
+const years: { year: number; row: number }[] = [];
+for (let y = Math.floor(top / 12); y >= Math.floor(bottom / 12); y--) {
+  years.push({ year: y, row: rowOf(Math.min(top, y * 12 + 11)) });
+}
+
+const detailBase = lang === "en" ? "/Portfolio/en/experience" : "/Portfolio/experience";
+
+const lane = {
+  work: {
+    column: 2,
+    rail: 3,
+    bar: "bg-(--accent-violet)",
+    dot: "border-(--accent-violet)",
+    text: "text-(--accent-violet-strong)",
+    cardAccent: "border-t-(--accent-violet)",
+    mobileAccent: "border-l-(--accent-violet)",
+    label: t("timeline.typeWork"),
+  },
+  study: {
+    column: 6,
+    rail: 5,
+    bar: "bg-(--accent-amber)",
+    dot: "border-(--accent-amber)",
+    text: "text-(--accent-amber-strong)",
+    cardAccent: "border-t-(--accent-amber)",
+    mobileAccent: "border-l-(--accent-amber)",
+    label: t("timeline.typeStudy"),
+  },
+};
 ---
 
 <section id="timeline" class="border-b border-(--border-color) relative">
   <div class="max-w-7xl mx-auto px-6 py-16 md:py-24">
-    <header class="mb-14 text-center" data-reveal>
+    <header class="mb-10 text-center" data-reveal>
       <p class="font-mono text-xs text-(--accent-cyan) mb-2 tracking-wide">~/trajectory</p>
       <h2>{t("timeline.heading")}</h2>
       <p class="mt-3 text-(--text-secondary) max-w-xl mx-auto text-sm sm:text-base">
@@ -19,57 +94,111 @@ entries.sort((a, b) => a.data.order - b.data.order);
       </p>
     </header>
 
-    <div class="max-w-3xl mx-auto relative">
-      <!-- Vertical connecting line -->
-      <div class="absolute left-4 md:left-1/2 top-4 bottom-4 w-0.5 bg-gradient-to-b from-(--accent-cyan) via-(--accent-cyan)/40 to-(--border-color) -translate-x-1/2"></div>
+    <!-- Legend -->
+    <ul class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mb-12 text-xs font-mono text-(--text-secondary)" data-reveal>
+      <li class="flex items-center gap-2">
+        <span class="w-3 h-3 rounded-full bg-(--accent-violet)" aria-hidden="true"></span>
+        {t("timeline.legendWork")}
+      </li>
+      <li class="flex items-center gap-2">
+        <span class="w-3 h-3 rounded-full bg-(--accent-amber)" aria-hidden="true"></span>
+        {t("timeline.legendStudy")}
+      </li>
+    </ul>
 
-      <div class="space-y-10">
-        {
-          entries.map((item, index) => {
-            const isEven = index % 2 === 0;
-            return (
-              <div
-                class={`relative flex flex-col md:flex-row items-start ${
-                  isEven ? "md:flex-row-reverse" : ""
-                } gap-6 md:gap-10`}
-                data-reveal
-                style={`transition-delay: ${index * 120}ms`}
+    <!-- Desktop: proportional two-lane grid -->
+    <div
+      class="hidden md:grid max-w-6xl mx-auto"
+      style={`grid-template-columns: 3.5rem minmax(0,1fr) 0.375rem 1.5rem 0.375rem minmax(0,1fr); grid-template-rows: repeat(${rowCount}, minmax(0.625rem, auto));`}
+    >
+      {/* Year labels */}
+      {years.map(({ year, row }) => (
+        <span
+          class="text-xs font-mono font-semibold text-(--text-muted) self-start leading-none pt-0.5"
+          style={`grid-column: 1; grid-row: ${row};`}
+        >
+          {year}
+        </span>
+      ))}
+
+      {/* Background tracks for both rails */}
+      {[lane.work.rail, lane.study.rail].map((col) => (
+        <div class="flex justify-center" style={`grid-column: ${col}; grid-row: 1 / ${rowCount + 1};`} aria-hidden="true">
+          <div class="w-px h-full bg-(--border-color)"></div>
+        </div>
+      ))}
+
+      {/* Period bars + cards */}
+      {items.map((item) => {
+        const l = item.isWork ? lane.work : lane.study;
+        const span = rowSpan(item.range.start, item.visualEnd);
+        return (
+          <>
+            <div class="relative flex justify-center" style={`grid-column: ${l.rail}; grid-row: ${span};`} aria-hidden="true">
+              <div class={`w-full h-full rounded-full ${l.bar}`}></div>
+              <div class={`absolute top-0 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full border-[3px] bg-(--bg-primary) ${l.dot}`}></div>
+            </div>
+
+            <div
+              class={`self-start ${item.isWork ? "mr-6" : "ml-6"} pb-6`}
+              style={`grid-column: ${l.column}; grid-row: ${span};`}
+              data-reveal
+            >
+              <a
+                href={`${detailBase}/${item.slug}`}
+                class={`group block rounded-xl border border-(--border-color) border-t-2 ${l.cardAccent} bg-(--bg-secondary)/80 backdrop-blur-sm p-5 card-glow`}
               >
-                <!-- Central Node / Dot -->
-                <div class="absolute left-4 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-(--bg-primary) border-2 border-(--accent-cyan) flex items-center justify-center shadow-md shadow-(--accent-cyan)/20 z-10">
-                  <div class="w-2.5 h-2.5 rounded-full bg-(--accent-cyan)"></div>
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2">
+                  <span class={`text-xs font-mono font-semibold ${l.text}`}>{item.entry.data.period}</span>
+                  <span class="text-xs font-mono text-(--text-muted)">{l.label}</span>
                 </div>
-
-                <!-- Content Card -->
-                <div class={`w-full md:w-[calc(50%-2.5rem)] pl-12 md:pl-0 ${isEven ? "md:text-right" : ""}`}>
-                  <article class="p-6 rounded-xl border border-(--border-color) bg-(--bg-secondary)/80 backdrop-blur-sm card-glow transition-all">
-                    <div class={`flex flex-wrap items-center gap-2 mb-2 ${isEven ? "md:justify-end" : "justify-start"}`}>
-                      <span class="font-mono text-xs font-semibold text-(--accent-cyan-strong) bg-(--accent-cyan)/10 px-2.5 py-0.5 rounded-md border border-(--accent-cyan)/30">
-                        {item.data.year}
-                      </span>
-                      {item.data.badge && (
-                        <span class="text-xs font-mono text-(--text-secondary) bg-(--bg-primary) px-2 py-0.5 rounded border border-(--border-color)">
-                          {item.data.badge}
-                        </span>
-                      )}
-                    </div>
-
-                    <h3 class="text-lg font-bold text-(--text-primary) mb-1">
-                      {item.data.title}
-                    </h3>
-                    <p class="text-xs font-medium text-(--text-muted) font-mono mb-3">
-                      {item.data.organization}
-                    </p>
-                    <p class="text-sm text-(--text-secondary) leading-relaxed">
-                      {item.data.description}
-                    </p>
-                  </article>
-                </div>
-              </div>
-            );
-          })
-        }
-      </div>
+                <h3 class="text-lg font-bold leading-snug text-(--text-primary) group-hover:text-(--accent-cyan) transition-colors mb-1">
+                  {item.entry.data.title}
+                </h3>
+                <p class="text-xs font-mono text-(--text-muted) mb-3">{item.entry.data.organization}</p>
+                <p class="text-sm text-(--text-secondary) leading-relaxed line-clamp-3 mb-4">
+                  {item.entry.data.summary}
+                </p>
+                <span class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-(--accent-cyan)">
+                  {t("timeline.viewDetails")}
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </>
+        );
+      })}
     </div>
+
+    <!-- Mobile: single chronological column -->
+    <ol class="md:hidden space-y-4">
+      {items.map((item) => {
+        const l = item.isWork ? lane.work : lane.study;
+        return (
+          <li data-reveal>
+            <a
+              href={`${detailBase}/${item.slug}`}
+              class={`group block rounded-xl border border-(--border-color) border-l-4 ${l.mobileAccent} bg-(--bg-secondary)/80 p-5 card-glow`}
+            >
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2">
+                <span class={`text-xs font-mono font-semibold ${l.text}`}>{item.entry.data.period}</span>
+                <span class="text-xs font-mono text-(--text-muted)">{l.label}</span>
+              </div>
+              <h3 class="text-lg font-bold leading-snug text-(--text-primary) mb-1">{item.entry.data.title}</h3>
+              <p class="text-xs font-mono text-(--text-muted) mb-3">{item.entry.data.organization}</p>
+              <p class="text-sm text-(--text-secondary) leading-relaxed mb-3">{item.entry.data.summary}</p>
+              <span class="flex items-center gap-1.5 text-xs font-mono font-semibold text-(--accent-cyan)">
+                {t("timeline.viewDetails")}
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ol>
   </div>
 </section>

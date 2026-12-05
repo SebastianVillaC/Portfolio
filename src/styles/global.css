@@ -24,6 +24,12 @@
     --accent-green-strong: #6ee7b7;
     --accent-green-rgb: 52, 211, 153;
 
+    /* Timeline category colours: decorative only, never clickable */
+    --accent-violet: #a78bfa;
+    --accent-violet-strong: #c4b5fd;
+    --accent-amber: #fbbf24;
+    --accent-amber-strong: #fcd34d;
+
     /* Foreground for text/icons sitting on a solid accent fill */
     --on-accent: #0a0a0c;
 
@@ -51,6 +57,11 @@
     --accent-green: #047857;
     --accent-green-strong: #065f46;
     --accent-green-rgb: 4, 120, 87;
+
+    --accent-violet: #6d28d9;
+    --accent-violet-strong: #5b21b6;
+    --accent-amber: #b45309;
+    --accent-amber-strong: #92400e;
 
     --on-accent: #ffffff;
 
@@ -227,6 +238,105 @@
     border-color: var(--accent-green-strong);
     color: var(--on-accent);
   }
+  /* Long-form Markdown (project, experience and blog bodies) */
+  .prose {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .prose > * + * {
+    margin-top: 1rem;
+  }
+
+  .prose h2 {
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    margin-top: 2.75rem;
+    margin-bottom: 1rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .prose > h2:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .prose h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .prose p {
+    font-size: 1rem;
+    line-height: 1.75;
+    margin-bottom: 0;
+  }
+
+  .prose ul,
+  .prose ol {
+    padding-left: 1.25rem;
+  }
+
+  .prose ul {
+    list-style: disc;
+  }
+
+  .prose ol {
+    list-style: decimal;
+  }
+
+  .prose li {
+    padding-left: 0.25rem;
+  }
+
+  .prose li + li {
+    margin-top: 0.5rem;
+  }
+
+  .prose li::marker {
+    color: var(--text-muted);
+  }
+
+  .prose strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .prose a {
+    text-decoration: underline;
+  }
+
+  .prose :not(pre) > code {
+    font-size: 0.875em;
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.375rem;
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+  }
+
+  .prose pre {
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    background-color: var(--bg-secondary);
+    overflow-x: auto;
+  }
+
+  .prose hr {
+    display: none;
+  }
+
   .glass-panel {
     background-color: color-mix(in srgb, var(--bg-secondary) 75%, transparent);
     backdrop-filter: blur(16px);

@@ -15,12 +15,12 @@ interface Props {
 
 const {
   title = "Portfolio - Sebas.DevSec",
-  description = "Portfolio personal de Sebastián - Desarrollador de Software y Ciberseguridad",
+  description = "Portafolio de Sebastian Villa, desarrollador de software en Medellín: full stack con TypeScript, backend con Java/Spring Boot, observabilidad y ciberseguridad.",
   image = "/Portfolio/og-image.png",
   type = "website",
   robots = "index, follow",
   publishDate,
-  author = "Sebastián Villa",
+  author = "Sebastian Villa",
 } = Astro.props;
 
 const currentLocale = Astro.currentLocale ?? "es";
@@ -45,8 +45,18 @@ const jsonGraph: any[] = [
   {
     "@type": "Person",
     "@id": "https://sebastianvillac.github.io/Portfolio/#person",
-    "name": "Sebastián Villa",
-    "jobTitle": "Software Developer & Cybersecurity Enthusiast",
+    "name": "Sebastian Villa Castillo",
+    "alternateName": "Sebastian Villa",
+    "jobTitle": "Software Developer",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Medellín",
+      "addressCountry": "CO"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Instituto Tecnológico Metropolitano (ITM)"
+    },
     "url": "https://sebastianvillac.github.io/Portfolio/",
     "image": new URL("/Portfolio/og-image.png", siteUrl).href,
     "sameAs": [
@@ -55,13 +65,21 @@ const jsonGraph: any[] = [
     ],
     "knowsAbout": [
       "Software Development",
-      "Cybersecurity",
-      "Backend Architecture",
-      "Web Security",
-      "DevSecOps",
       "TypeScript",
-      "Astro",
-      "Python"
+      "NestJS",
+      "React",
+      "Next.js",
+      "Java",
+      "Spring Boot",
+      "Event-driven Microservices",
+      "Kafka",
+      "Observability",
+      "OpenTelemetry",
+      "CI/CD",
+      "Docker",
+      "Python",
+      "LLM Explainability",
+      "Cybersecurity"
     ]
   },
   {
@@ -89,7 +107,7 @@ if (type === "article") {
     },
     "publisher": {
       "@type": "Person",
-      "name": "Sebastián Villa"
+      "name": "Sebastian Villa"
     },
     "image": socialImageURL.href,
     "inLanguage": currentLocale

@@ -1,33 +1,33 @@
 ---
 lang: "es"
-title: "Portfolio Personal DevSec"
+title: "Portafolio personal DevSec"
 description: |
-    Sitio web personal de alto rendimiento desarrollado con Astro, TypeScript y Tailwind CSS.
-    Enfoque en accesibilidad, arquitectura bilingüe i18n, optimización extrema de carga y despliegue automatizado en GitHub Pages.
-tech: ["Astro", "Tailwind CSS v4", "TypeScript", "i18n", "CI/CD"]
+    Sitio web personal desarrollado con Astro, TypeScript y Tailwind CSS.
+    Bilingüe (español / inglés), con temas oscuro y claro accesibles y despliegue automatizado en GitHub Pages.
+tech: ["Astro", "Tailwind CSS v4", "TypeScript", "i18n", "GitHub Actions"]
 category: "fullstack"
-featured: true
+featured: false
+order: 4
+role: "Proyecto personal"
 highlights:
-  - "Arquitectura de componentes estáticos ultra rápidos con cero JavaScript innecesario en el cliente."
-  - "Soporte nativo bilingüe (Español / Inglés) con enrutamiento por prefijo y preservación de estado."
-  - "Puntuación de 100/100 en Lighthouse para Rendimiento, Accesibilidad, Mejores Prácticas y SEO."
+  - "Sitio 100% estático generado con Astro, con muy poco JavaScript en el cliente."
+  - "Soporte bilingüe nativo (español / inglés) con enrutamiento por prefijo de URL."
+  - "Contenido en Markdown con Content Collections validadas por esquemas Zod en tiempo de compilación."
+  - "Temas oscuro y claro con paleta revisada para contraste WCAG AA en ambos."
 securityFeatures:
-  - "Generación 100% estática (SSG) que elimina vectores comunes de ataque en servidores dinámicos."
-  - "Encabezados y enlaces con atributos seguros `rel='noopener noreferrer'` para prevenir vulnerabilidades de reverse tabnabbing."
-  - "Sanitización estricta de metadatos y schemas JSON-LD para prevenir inyecciones XSS."
+  - "Generación 100% estática (SSG): sin servidor de aplicación ni base de datos expuestos."
+  - "Enlaces externos con `rel='noopener noreferrer'` para prevenir reverse tabnabbing."
 github: "https://github.com/SebastianVillaC/Portfolio"
 demo: "https://sebastianvillac.github.io/Portfolio/"
 ---
 
-## 🎯 Objetivo y Visión del Proyecto
+## Objetivo y visión del proyecto
 
-El objetivo principal de este proyecto fue diseñar y desarrollar una presencia digital profesional, modular y de alto rendimiento que reflejase la intersección entre el **desarrollo de software moderno** y los **principios de ciberseguridad defensiva**.
+El objetivo de este proyecto fue construir una presencia digital profesional, modular y ligera que reflejara la intersección entre el **desarrollo de software** y los **principios de ciberseguridad**.
 
-A diferencia de plantillas prediseñadas o sitios pesados construidos sobre frameworks SPA tradicionales, este portafolio aprovecha la arquitectura de **islas de componentes de Astro**, minimizando el JavaScript enviado al cliente y maximizando la velocidad de carga.
+En lugar de una plantilla prediseñada o un SPA pesado, el portafolio aprovecha la **generación estática de Astro**: las páginas se generan en el build y el cliente solo recibe el JavaScript imprescindible (tema, menú móvil, filtros y animaciones).
 
----
-
-## 🏗️ Arquitectura Técnica
+## Arquitectura técnica
 
 ```
 Portfolio Architecture:
@@ -40,21 +40,13 @@ Portfolio Architecture:
 └── .github/workflows/deploy.yml (Pipeline automatizado de CI/CD para GitHub Pages)
 ```
 
-### Principales Decisiones de Ingeniería:
+### Principales decisiones de ingeniería
 
-1. **Internacionalización Nativa (i18n):**
-   Implementación de enrutamiento bilingüe mediante Astro i18n con diccionario tipado centralizado (`src/i18n/ui.ts`), garantizando consistencia en textos y accesibilidad.
+1. **Internacionalización nativa (i18n):**
+   Enrutamiento bilingüe con Astro i18n y un diccionario centralizado (`src/i18n/ui.ts`) para todos los textos fijos de la interfaz.
 
-2. **Tailwind CSS v4 con Variables de Diseño:**
-   Uso del nuevo motor de Tailwind v4 integrado en Vite, con variables CSS semánticas para soportar temas dinámicos (Oscuro/Claro) con transiciones suaves sin parpadeo de pantalla (*FOUC*).
+2. **Tailwind CSS v4 con variables de diseño:**
+   Motor de Tailwind v4 integrado en Vite, con variables CSS semánticas para los temas oscuro y claro. El tema se aplica antes del primer pintado para evitar el parpadeo (*FOUC*).
 
-3. **Content Collections Tipadas:**
-   Gestión de contenido en Markdown validado por esquemas de Zod en tiempo de compilación, evitando errores de estructura en proyectos o artículos.
-
----
-
-## 🔒 Consideraciones de Seguridad Implementadas
-
-- **Aislamiento de Enlaces Externos:** Todos los hipervínculos salientes utilizan `rel="noopener noreferrer"` para proteger contra vulnerabilidades de *window.opener*.
-- **Generación de Sitio Estático (SSG):** Al no contar con una base de datos conectada en el frontend ni backend dinámico expuesto, la superficie de ataque frente a inyecciones SQL o ejecución remota de código es prácticamente nula.
-- **Validación Estricta de Esquemas:** Zod valida que las URLs y campos de metadatos cumplan con formatos válidos antes de generar las páginas estáticas.
+3. **Content Collections tipadas:**
+   Proyectos, certificaciones, stack, trayectoria y blog en Markdown, validados por esquemas Zod en tiempo de compilación: un campo faltante o con el tipo equivocado rompe el build en lugar de llegar a producción.

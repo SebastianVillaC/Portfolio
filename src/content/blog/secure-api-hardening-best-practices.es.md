@@ -6,16 +6,14 @@ publishDate: "2026-02-28"
 tags: ["Backend", "Security", "OWASP", "APIs", "DevSecOps"]
 category: "Backend Security"
 readingTime: "6 min"
-author: "Sebastián Villa"
+author: "Sebastian Villa"
 ---
 
-## 🛡️ La Importancia de la Seguridad en el Backend
+## La Importancia de la Seguridad en el Backend
 
 Con el auge de las arquitecturas de microservicios y clientes desacoplados, las **APIs REST** se han convertido en el vector de ataque más explotado. Implementar seguridad como un añadido tardío (*afterthought*) suele derivar en fugas de datos y brechas graves.
 
 A continuación, revisamos cuatro pilares fundamentales para blindar cualquier servicio backend moderno.
-
----
 
 ## 1. Validación de Esquemas en la Capa de Entrada
 
@@ -29,8 +27,6 @@ const UserRegistrationSchema = z.object({
   password: z.string().min(12).regex(/[A-Z]/).regex(/[0-9]/).regex(/[^a-zA-Z0-9]/),
 }).strict(); // Rechaza propiedades no declaradas
 ```
-
----
 
 ## 2. Mitigación de BOLA (Broken Object Level Authorization)
 
@@ -50,13 +46,9 @@ const order = await db.orders.findOne({
 });
 ```
 
----
-
 ## 3. Rate Limiting Adaptativo y Defensa DoS
 
 Implementa límites de peticiones por IP y por cuenta de usuario en los endpoints de autenticación (`/login`, `/register`, `/reset-password`) usando Redis y el algoritmo de ventana deslizante (*sliding window*).
-
----
 
 ## 4. Cabeceras de Seguridad y Sanitización de Errores
 

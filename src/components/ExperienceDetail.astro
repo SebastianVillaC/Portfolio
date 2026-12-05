@@ -1,0 +1,130 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import DetailLayout from "../layouts/DetailLayout.astro";
+import { getLang, useTranslations } from "../i18n/utils";
+import { entrySlug } from "../utils/content";
+
+interface Props {
+  entry: CollectionEntry<"timeline">;
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+const isWork = data.type === "experience";
+const typeLabel = isWork ? t("timeline.typeWork") : t("timeline.typeStudy");
+// Category colours are decorative: violet = work, amber = studies.
+const typeBadge = isWork
+  ? "text-(--accent-violet-strong) bg-(--accent-violet)/10 border-(--accent-violet)/30"
+  : "text-(--accent-amber-strong) bg-(--accent-amber)/10 border-(--accent-amber)/30";
+
+const facts = [
+  { label: isWork ? t("detail.organization") : t("detail.institution"), value: data.organization },
+  ...(data.role ? [{ label: t("detail.role"), value: data.role }] : []),
+  { label: t("detail.period"), value: data.period },
+  { label: t("detail.location"), value: data.location },
+  ...(data.status ? [{ label: t("detail.status"), value: data.status }] : []),
+];
+
+const links = data.links.map((link) => ({
+  ...link,
+  kind: link.url.includes("github.com") ? ("repo" as const) : ("external" as const),
+}));
+
+const relatedProjects = (
+  await getCollection(
+    "projects",
+    (p) => p.data.lang === lang && data.relatedProjects.includes(entrySlug(p.id)),
+  )
+).sort((a, b) => a.data.order - b.data.order);
+
+const projectsBase = lang === "en" ? "/Portfolio/en/projects" : "/Portfolio/projects";
+const timelineHref = lang === "en" ? "/Portfolio/en/#timeline" : "/Portfolio/#timeline";
+---
+
+<DetailLayout
+  title={data.title}
+  subtitle={`${data.organization} · ${data.period}`}
+  description={data.summary}
+  backHref={timelineHref}
+  backLabel={t("experience.backToTimeline")}
+  backCrumb="~/trajectory"
+  facts={facts}
+  tech={data.tech}
+  links={links}
+>
+  <Fragment slot="badges">
+    <span class={`text-xs font-mono font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full border ${typeBadge}`}>
+      {typeLabel}
+    </span>
+  </Fragment>
+
+  <div class="prose">
+    <Content />
+
+    {data.responsibilities.length > 0 && (
+      <>
+        <h2>{isWork ? t("experience.responsibilitiesWork") : t("experience.responsibilitiesStudy")}</h2>
+        <ul>
+          {data.responsibilities.map((item) => <li>{item}</li>)}
+        </ul>
+      </>
+    )}
+
+    {data.contributions.length > 0 && (
+      <>
+        <h2>{t("experience.contributions")}</h2>
+        <ul>
+          {data.contributions.map((item) => <li>{item}</li>)}
+        </ul>
+      </>
+    )}
+
+    {data.areas.length > 0 && (
+      <>
+        <h2>{t("experience.areas")}</h2>
+        <ul class="list-none pl-0 flex flex-wrap gap-2">
+          {data.areas.map((area) => (
+            <li class="mt-0 px-3 py-1.5 rounded-lg border border-(--border-color) bg-(--bg-secondary) text-sm text-(--text-secondary)">
+              {area}
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+
+    {relatedProjects.length > 0 && (
+      <>
+        <h2>{t("experience.relatedProjects")}</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {relatedProjects.map((project) => (
+            <a
+              href={`${projectsBase}/${entrySlug(project.id)}`}
+              class="group block no-underline rounded-xl border border-(--border-color) bg-(--bg-secondary)/60 p-5 card-glow"
+            >
+              {project.data.period && (
+                <span class="block text-xs font-mono text-(--text-muted)">{project.data.period}</span>
+              )}
+              <span class="block mt-1 font-semibold text-(--text-primary) group-hover:text-(--accent-cyan) transition-colors">
+                {project.data.title}
+              </span>
+              <span class="block mt-2 text-sm text-(--text-secondary) line-clamp-3">
+                {project.data.description}
+              </span>
+              <span class="inline-flex items-center gap-1.5 mt-4 text-xs font-mono font-semibold text-(--accent-cyan)">
+                {t("experience.viewProject")}
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </span>
+            </a>
+          ))}
+        </div>
+      </>
+    )}
+  </div>
+</DetailLayout>

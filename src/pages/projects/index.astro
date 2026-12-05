@@ -9,10 +9,14 @@ import { getLang, useTranslations } from "../../i18n/utils";
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 
-const allProjects = await getCollection("projects", (entry) => entry.data.lang === "es");
+const allProjects = (await getCollection("projects", (entry) => entry.data.lang === "es")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+// Only offer filters for categories that actually have projects
+const usedCategories = new Set(allProjects.map((p) => p.data.category));
 
 const title = "Proyectos | Sebas.DevSec";
-const description = "Catálogo completo de proyectos en desarrollo de software seguro, herramientas y arquitecturas backend.";
+const description = "Catálogo de proyectos de Sebastian Villa: aplicaciones full stack con NestJS y React, microservicios con Java/Spring Boot y Kafka, observabilidad y CI/CD.";
 ---
 
 <BaseLayout title={title} description={description}>
@@ -72,34 +76,42 @@ const description = "Catálogo completo de proyectos en desarrollo de software s
         >
           {t("projects.filterAll")}
         </button>
-        <button
-          type="button"
-          data-category="cybersecurity"
-          class="filter-btn btn btn-secondary px-4 py-1.5 rounded-lg text-xs font-mono font-semibold"
-        >
-          {t("projects.filterCyber")}
-        </button>
-        <button
-          type="button"
-          data-category="backend"
-          class="filter-btn btn btn-secondary px-4 py-1.5 rounded-lg text-xs font-mono font-semibold"
-        >
-          {t("projects.filterBackend")}
-        </button>
-        <button
-          type="button"
-          data-category="fullstack"
-          class="filter-btn btn btn-secondary px-4 py-1.5 rounded-lg text-xs font-mono font-semibold"
-        >
-          {t("projects.filterFullstack")}
-        </button>
-        <button
-          type="button"
-          data-category="tools"
-          class="filter-btn btn btn-secondary px-4 py-1.5 rounded-lg text-xs font-mono font-semibold"
-        >
-          {t("projects.filterTools")}
-        </button>
+        {usedCategories.has("cybersecurity") && (
+          <button
+            type="button"
+            data-category="cybersecurity"
+            class="filter-btn btn btn-secondary px-4 py-1.5 rounded-lg text-xs font-mono font-semibold"
+          >
+            {t("projects.filterCyber")}
+          </button>
+        )}
+        {usedCategories.has("backend") && (
+          <button
+            type="button"
+            data-category="backend"
+            class="filter-btn btn btn-secondary px-4 py-1.5 rounded-lg text-xs font-mono font-semibold"
+          >
+            {t("projects.filterBackend")}
+          </button>
+        )}
+        {usedCategories.has("fullstack") && (
+          <button
+            type="button"
+            data-category="fullstack"
+            class="filter-btn btn btn-secondary px-4 py-1.5 rounded-lg text-xs font-mono font-semibold"
+          >
+            {t("projects.filterFullstack")}
+          </button>
+        )}
+        {usedCategories.has("tools") && (
+          <button
+            type="button"
+            data-category="tools"
+            class="filter-btn btn btn-secondary px-4 py-1.5 rounded-lg text-xs font-mono font-semibold"
+          >
+            {t("projects.filterTools")}
+          </button>
+        )}
       </div>
     </div>
 

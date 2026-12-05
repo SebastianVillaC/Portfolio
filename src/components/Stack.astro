@@ -6,7 +6,9 @@ import { getLang, useTranslations } from "../i18n/utils";
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 
-const stack = await getCollection("stack", (entry) => entry.data.lang === lang);
+const stack = (await getCollection("stack", (entry) => entry.data.lang === lang)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
 ---
 
 <section id="stack" class="border-b border-(--border-color)">
@@ -19,7 +21,7 @@ const stack = await getCollection("stack", (entry) => entry.data.lang === lang);
       </p>
     </header>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {stack.map((category, index) => (
         <StackCard category={category} delay={index * 100} />
       ))}

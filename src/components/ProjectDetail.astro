@@ -1,0 +1,87 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import DetailLayout from "../layouts/DetailLayout.astro";
+import { getLang, useTranslations } from "../i18n/utils";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+const categoryLabels: Record<string, string> = {
+  cybersecurity: t("projects.filterCyber"),
+  backend: t("projects.filterBackend"),
+  fullstack: t("projects.filterFullstack"),
+  tools: t("projects.filterTools"),
+};
+const category = categoryLabels[data.category] ?? data.category;
+
+const facts = [
+  { label: t("detail.category"), value: category },
+  ...(data.role ? [{ label: t("detail.role"), value: data.role }] : []),
+  ...(data.period ? [{ label: t("detail.period"), value: data.period }] : []),
+];
+
+const links = [
+  ...(data.github ? [{ label: t("projects.repoLabel"), url: data.github, kind: "repo" as const }] : []),
+  ...(data.demo ? [{ label: t("projects.demoLabel"), url: data.demo, kind: "demo" as const }] : []),
+];
+
+// Frontmatter strings may use `backticks` for inline code; escape everything else.
+const inlineCode = (text: string) =>
+  text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/`([^`]+)`/g, "<code>$1</code>");
+
+const catalogHref = lang === "en" ? "/Portfolio/en/projects" : "/Portfolio/projects";
+---
+
+<DetailLayout
+  title={data.title}
+  description={data.description}
+  backHref={catalogHref}
+  backLabel={t("projects.backToProjects")}
+  backCrumb="~/projects/catalog"
+  facts={facts}
+  tech={data.tech}
+  links={links}
+>
+  <Fragment slot="badges">
+    <span class="badge-devsec uppercase tracking-wider">{category}</span>
+    {data.featured && (
+      <span class="text-xs font-mono text-(--accent-green-strong) bg-(--accent-green)/10 px-2.5 py-0.5 rounded-full border border-(--accent-green)/30 font-medium">
+        {t("projects.featuredProject")}
+      </span>
+    )}
+  </Fragment>
+
+  <div class="prose">
+    {data.highlights && data.highlights.length > 0 && (
+      <>
+        <h2>{t("projects.highlightsHeading")}</h2>
+        <ul>
+          {data.highlights.map((item: string) => <li>{item}</li>)}
+        </ul>
+      </>
+    )}
+
+    <Content />
+
+    {data.securityFeatures && data.securityFeatures.length > 0 && (
+      <>
+        <h2>{t("projects.securityFeatures")}</h2>
+        <ul>
+          {data.securityFeatures.map((item: string) => <li set:html={inlineCode(item)} />)}
+        </ul>
+      </>
+    )}
+  </div>
+</DetailLayout>

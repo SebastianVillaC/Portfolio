@@ -6,16 +6,14 @@ publishDate: "2026-02-28"
 tags: ["Backend", "Security", "OWASP", "APIs", "DevSecOps"]
 category: "Backend Security"
 readingTime: "6 min"
-author: "Sebastián Villa"
+author: "Sebastian Villa"
 ---
 
-## 🛡️ The Significance of Backend Security
+## The Significance of Backend Security
 
 With the rise of decoupled frontends and microservices, **REST APIs** have become primary targets for adversaries. Treating security as an afterthought often results in costly data leaks and compliance failures.
 
 Here are four essential engineering pillars to harden modern backend APIs.
-
----
 
 ## 1. Strict Runtime Schema Validation
 
@@ -29,8 +27,6 @@ const UserRegistrationSchema = z.object({
   password: z.string().min(12).regex(/[A-Z]/).regex(/[0-9]/).regex(/[^a-zA-Z0-9]/),
 }).strict(); // Strip and reject undeclared properties
 ```
-
----
 
 ## 2. Mitigating BOLA (Broken Object Level Authorization)
 
@@ -50,13 +46,9 @@ const order = await db.orders.findOne({
 });
 ```
 
----
-
 ## 3. Adaptive Rate Limiting & DoS Defense
 
 Enforce progressive rate limits per IP and account on sensitive endpoints (`/login`, `/register`, `/reset-password`) using Redis and sliding-window counters.
-
----
 
 ## 4. Security Headers & Error Sanitization
 

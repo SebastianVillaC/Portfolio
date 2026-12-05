@@ -15,6 +15,9 @@ const projects = defineCollection({
       tech: z.array(z.string()),
       category: z.enum(["cybersecurity", "backend", "fullstack", "tools"]).default("fullstack"),
       featured: z.boolean().default(true),
+      order: z.number().default(99),
+      period: z.string().optional(),
+      role: z.string().optional(),
       highlights: z.array(z.string()).optional(),
       securityFeatures: z.array(z.string()).optional(),
       github: z.string().nullable().optional(),
@@ -33,6 +36,8 @@ const certifications = defineCollection({
     title: z.string(),
     issuer: z.string(),
     year: z.number(),
+    date: z.string().optional(),
+    hours: z.number().optional(),
     url: z.string().optional().nullable(),
   }),
 });
@@ -46,6 +51,7 @@ const stack = defineCollection({
     lang: z.enum(["es", "en"]),
     title: z.string(),
     icon: z.string(),
+    order: z.number().default(99),
     skills: z.array(z.string()),
   }),
 });
@@ -63,9 +69,11 @@ const blog = defineCollection({
     tags: z.array(z.string()),
     category: z.string(),
     readingTime: z.string().default("5 min"),
-    author: z.string().default("Sebastián Villa"),
+    author: z.string().default("Sebastian Villa"),
   }),
 });
+
+const month = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, "Use YYYY-MM");
 
 const timeline = defineCollection({
   loader: glob({
@@ -74,13 +82,22 @@ const timeline = defineCollection({
   }),
   schema: z.object({
     lang: z.enum(["es", "en"]),
-    year: z.string(),
+    type: z.enum(["experience", "education"]),
     title: z.string(),
     organization: z.string(),
-    description: z.string(),
-    badge: z.string().optional(),
-    type: z.enum(["education", "certification", "experience", "achievement"]).default("experience"),
-    order: z.number().default(0),
+    location: z.string(),
+    period: z.string(),
+    start: month,
+    end: month.nullable(),
+    role: z.string().optional(),
+    status: z.string().optional(),
+    summary: z.string(),
+    responsibilities: z.array(z.string()).default([]),
+    contributions: z.array(z.string()).default([]),
+    tech: z.array(z.string()).default([]),
+    areas: z.array(z.string()).default([]),
+    relatedProjects: z.array(z.string()).default([]),
+    links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
   }),
 });
 
