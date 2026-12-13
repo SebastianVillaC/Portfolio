@@ -2,11 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-const site =
-  process.env.SITE_URL ||
-  (process.env.AWS_APP_ID
-    ? `https://${process.env.AWS_BRANCH || 'main'}.${process.env.AWS_APP_ID}.amplifyapp.com`
-    : 'http://localhost:4321');
+const site = process.env.SITE_URL || 'https://portfolio-cdug1a.amplify.app';
 
 // https://astro.build/config
 export default defineConfig({
