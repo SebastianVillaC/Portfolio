@@ -2,6 +2,7 @@
 import { ClientRouter } from "astro:transitions";
 import "../styles/global.css";
 import BackToTop from "../components/BackToTop.astro";
+import { withBase } from "../i18n/utils";
 
 interface Props {
   title?: string;
@@ -16,7 +17,7 @@ interface Props {
 const {
   title = "Portfolio - Sebas.DevSec",
   description = "Portafolio de Sebastian Villa, desarrollador de software en Medellín: full stack con TypeScript, backend con Java/Spring Boot, observabilidad y ciberseguridad.",
-  image = "/Portfolio/og-image.png",
+  image = withBase("/og-image.png"),
   type = "website",
   robots = "index, follow",
   publishDate,
@@ -24,27 +25,28 @@ const {
 } = Astro.props;
 
 const currentLocale = Astro.currentLocale ?? "es";
-const siteUrl = "https://sebastianvillac.github.io";
+const siteUrl = Astro.site ?? new URL("http://localhost:4321");
 const canonicalURL = new URL(Astro.url.pathname, siteUrl);
 const socialImageURL = new URL(image, siteUrl);
+const homeUrl = new URL(withBase("/"), siteUrl).href;
 
 // Calculate alternate hreflang URLs
-const base = "/Portfolio";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const pathname = Astro.url.pathname;
-const relativePath = pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
+const relativePath = base && pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
 const pathWithoutLocale = relativePath.startsWith("/en")
   ? relativePath.slice(3) || "/"
   : relativePath || "/";
 
 // Ensure trailing slashes match Astro directory output format
 const cleanPath = pathWithoutLocale === "/" ? "/" : (pathWithoutLocale.endsWith("/") ? pathWithoutLocale : `${pathWithoutLocale}/`);
-const esUrl = new URL(`${base}${cleanPath}`, siteUrl);
-const enUrl = new URL(`${base}/en${cleanPath === "/" ? "/" : cleanPath}`, siteUrl);
+const esUrl = new URL(withBase(cleanPath), siteUrl);
+const enUrl = new URL(withBase(`/en${cleanPath === "/" ? "/" : cleanPath}`), siteUrl);
 
 const jsonGraph: any[] = [
   {
     "@type": "Person",
-    "@id": "https://sebastianvillac.github.io/Portfolio/#person",
+    "@id": `${homeUrl}#person`,
     "name": "Sebastian Villa Castillo",
     "alternateName": "Sebastian Villa",
     "jobTitle": "Software Developer",
@@ -57,8 +59,8 @@ const jsonGraph: any[] = [
       "@type": "CollegeOrUniversity",
       "name": "Instituto Tecnológico Metropolitano (ITM)"
     },
-    "url": "https://sebastianvillac.github.io/Portfolio/",
-    "image": new URL("/Portfolio/og-image.png", siteUrl).href,
+    "url": homeUrl,
+    "image": new URL(withBase("/og-image.png"), siteUrl).href,
     "sameAs": [
       "https://github.com/SebastianVillaC",
       "https://www.linkedin.com/in/sebastian-villa-c/"
@@ -84,8 +86,8 @@ const jsonGraph: any[] = [
   },
   {
     "@type": "WebSite",
-    "@id": "https://sebastianvillac.github.io/Portfolio/#website",
-    "url": "https://sebastianvillac.github.io/Portfolio/",
+    "@id": `${homeUrl}#website`,
+    "url": homeUrl,
     "name": "Sebas.DevSec",
     "description": description,
     "inLanguage": [currentLocale]
@@ -103,7 +105,7 @@ if (type === "article") {
     "author": {
       "@type": "Person",
       "name": author,
-      "url": "https://sebastianvillac.github.io/Portfolio/"
+      "url": homeUrl
     },
     "publisher": {
       "@type": "Person",
@@ -143,7 +145,7 @@ const jsonLd = {
       })();
     </script>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/Portfolio/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#0a0a0c" />

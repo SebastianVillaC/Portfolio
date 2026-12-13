@@ -1,5 +1,5 @@
 ---
-import { getLang, useTranslations } from "../i18n/utils";
+import { getLang, useTranslations, withBase } from "../i18n/utils";
 
 const { post, delay = 0 } = Astro.props;
 const { data, id } = post;
@@ -8,7 +8,7 @@ const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 
 const slug = id.replace(/[-.]?(es|en)(\.md)?$/i, "");
-const blogHref = lang === "en" ? `/Portfolio/en/blog/${slug}` : `/Portfolio/blog/${slug}`;
+const blogHref = withBase(lang === "en" ? `/en/blog/${slug}` : `/blog/${slug}`);
 ---
 
 <article

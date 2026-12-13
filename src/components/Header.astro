@@ -3,12 +3,12 @@ import MobileNavigation from "./MobileNavigation.astro";
 import Navigation from "./Navigation.astro";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import ThemeToggle from "./ThemeToggle.astro";
-import { getLang, useTranslations } from "../i18n/utils";
+import { getLang, useTranslations, withBase } from "../i18n/utils";
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
-const homeHref = lang === "en" ? "/Portfolio/en/" : "/Portfolio/";
-const cvHref = `/Portfolio/cv-${lang}.pdf`;
+const homeHref = withBase(lang === "en" ? "/en/" : "/");
+const cvHref = withBase(`/cv-${lang}.pdf`);
 ---
 
 <header class="sticky top-0 z-50 bg-(--bg-primary)/90 backdrop-blur-md border-b border-(--border-color) transition-colors">

@@ -18,7 +18,7 @@ securityFeatures:
   - "Generación 100% estática (SSG): sin servidor de aplicación ni base de datos expuestos."
   - "Enlaces externos con `rel='noopener noreferrer'` para prevenir reverse tabnabbing."
 github: "https://github.com/SebastianVillaC/Portfolio"
-demo: "https://sebastianvillac.github.io/Portfolio/"
+demo: "/"
 ---
 
 ## Objetivo y visión del proyecto

@@ -12,3 +12,12 @@ export function useTranslations(lang: Lang) {
     return ui[lang][key] ?? ui[defaultLang][key];
   };
 }
+
+/**
+ * Prepends Astro's configured BASE_URL to an internal route or asset path.
+ */
+export function withBase(path: string): string {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  return `${base}${normalizedPath}` || "/";
+}

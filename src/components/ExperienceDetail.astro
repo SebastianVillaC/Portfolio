@@ -1,7 +1,7 @@
 ---
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import DetailLayout from "../layouts/DetailLayout.astro";
-import { getLang, useTranslations } from "../i18n/utils";
+import { getLang, useTranslations, withBase } from "../i18n/utils";
 import { entrySlug } from "../utils/content";
 
 interface Props {
@@ -42,8 +42,8 @@ const relatedProjects = (
   )
 ).sort((a, b) => a.data.order - b.data.order);
 
-const projectsBase = lang === "en" ? "/Portfolio/en/projects" : "/Portfolio/projects";
-const timelineHref = lang === "en" ? "/Portfolio/en/#timeline" : "/Portfolio/#timeline";
+const projectsBase = withBase(lang === "en" ? "/en/projects" : "/projects");
+const timelineHref = withBase(lang === "en" ? "/en/#timeline" : "/#timeline");
 ---
 
 <DetailLayout

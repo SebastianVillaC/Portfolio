@@ -6,7 +6,7 @@
  * at the same time sit side by side.
  */
 import { getCollection, type CollectionEntry } from "astro:content";
-import { getLang, useTranslations } from "../i18n/utils";
+import { getLang, useTranslations, withBase } from "../i18n/utils";
 import { entrySlug, rangeOf, type MonthRange } from "../utils/content";
 
 const lang = getLang(Astro.currentLocale);
@@ -58,7 +58,7 @@ for (let y = Math.floor(top / 12); y >= Math.floor(bottom / 12); y--) {
   years.push({ year: y, row: rowOf(Math.min(top, y * 12 + 11)) });
 }
 
-const detailBase = lang === "en" ? "/Portfolio/en/experience" : "/Portfolio/experience";
+const detailBase = withBase(lang === "en" ? "/en/experience" : "/experience");
 
 const lane = {
   work: {

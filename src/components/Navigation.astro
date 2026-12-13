@@ -1,12 +1,13 @@
 ---
-import { getLang, useTranslations } from "../i18n/utils";
+import { getLang, useTranslations, withBase } from "../i18n/utils";
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 
 const pathname = Astro.url.pathname;
-const homeUrl = lang === "en" ? "/Portfolio/en/" : "/Portfolio/";
-const isHome = pathname === "/Portfolio/" || pathname === "/Portfolio" || pathname === "/Portfolio/en/" || pathname === "/Portfolio/en";
+const normalizedPath = pathname.endsWith("/") ? pathname : `${pathname}/`;
+const homeUrl = withBase(lang === "en" ? "/en/" : "/");
+const isHome = normalizedPath === withBase("/") || normalizedPath === withBase("/en/");
 
 const links = [
   { href: isHome ? "#about" : `${homeUrl}#about`, label: t("nav.about"), id: "about" },

@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import BlogCard from "./BlogCard.astro";
-import { getLang, useTranslations } from "../i18n/utils";
+import { getLang, useTranslations, withBase } from "../i18n/utils";
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
@@ -15,7 +15,7 @@ const posts = (await getCollection("blog", (entry) => entry.data.lang === lang))
   )
   .slice(0, 3);
 
-const blogHref = lang === "en" ? "/Portfolio/en/blog" : "/Portfolio/blog";
+const blogHref = withBase(lang === "en" ? "/en/blog" : "/blog");
 ---
 
 {

@@ -109,7 +109,7 @@
     <g transform="translate(60, 420)">
       <circle cx="10" cy="5" r="5" fill="#00e676" />
       <text x="25" y="9" fill="#00e676" font-family="monospace" font-size="13" font-weight="bold">STATUS: AVAILABLE FROM JAN 2027</text>
-      <text x="680" y="9" fill="#71717a" font-family="monospace" font-size="13">https://sebastianvillac.github.io/Portfolio/</text>
+      <text x="680" y="9" fill="#71717a" font-family="monospace" font-size="13">sebas.devsec // portfolio</text>
     </g>
   </g>
 </svg>

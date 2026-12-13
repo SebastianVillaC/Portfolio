@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { getLang, useTranslations } from "../i18n/utils";
+import { getLang, useTranslations, withBase } from "../i18n/utils";
 import { entrySlug } from "../utils/content";
 
 const { project, delay = 0 } = Astro.props;
@@ -11,7 +11,7 @@ const t = useTranslations(lang);
 
 // Extract clean slug without locale extension
 const slug = entrySlug(id);
-const projectDetailHref = lang === "en" ? `/Portfolio/en/projects/${slug}` : `/Portfolio/projects/${slug}`;
+const projectDetailHref = withBase(lang === "en" ? `/en/projects/${slug}` : `/projects/${slug}`);
 
 const categoryLabels: Record<string, string> = {
   cybersecurity: lang === "es" ? "Ciberseguridad" : "Cybersecurity",
