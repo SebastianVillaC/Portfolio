@@ -64,6 +64,11 @@ const catalogHref = withBase(lang === "en" ? "/en/projects" : "/projects");
     )}
   </Fragment>
 
+  {data.privateRepo && (
+    <p class="text-sm text-(--text-secondary)">
+      <span aria-hidden="true">🔒</span> {t("projects.privateRepo")}
+    </p>
+  )}
   <div class="prose">
     {data.highlights && data.highlights.length > 0 && (
       <>

@@ -4,6 +4,7 @@ title: "Arquitectura"
 icon: "architecture"
 order: 4
 skills:
+  - "Transacciones · Idempotencia · Bloqueo optimista"
   - "SOLID y patrones de diseño"
   - "Microservicios orientados a eventos"
   - "Kafka · RabbitMQ (básico)"

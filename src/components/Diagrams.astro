@@ -5,23 +5,34 @@ interface Props {
 }
 const { items } = Astro.props;
 const es = Astro.currentLocale !== "en";
+const groups = Object.entries(Object.groupBy(items, item => item.group ?? ""));
 ---
 <section class="mt-10">
   <h2>{es ? "Diagramas de arquitectura" : "Architecture diagrams"}</h2>
-  <div class="mt-5 grid gap-5 md:grid-cols-2">
-    {items.map(({src, preview, title, alt, caption}, index) => (
-      <figure class:list={["border border-(--border-color) rounded-xl overflow-hidden", !index && "md:col-span-2"]}>
-        <a href={src} data-diagram class="block group">
-          <img src={preview ?? src} alt={alt} loading="lazy" class="w-full bg-white p-2 object-contain aspect-video" />
-          <span class="flex justify-between gap-2 px-4 pt-4 font-semibold">
-            {title}
-            <span class="text-(--accent-cyan) font-mono text-sm group-hover:underline">{es ? "Ampliar" : "Expand"} ↗</span>
-          </span>
-        </a>
-        <figcaption class="p-4 pt-2 text-sm text-(--text-secondary)">{caption}</figcaption>
-      </figure>
-    ))}
-  </div>
+  {groups.length > 1 && (
+    <nav class="flex flex-wrap gap-4 mt-4 text-(--accent-cyan-strong)" aria-label={es ? "Grupos de diagramas" : "Diagram groups"}>
+      {groups.map(([group], i) => <a class="underline" href={`#diagrams-${i}`}>{group}</a>)}
+    </nav>
+  )}
+  {groups.map(([group, diagrams], i) => (
+    <div id={`diagrams-${i}`} class="scroll-mt-24">
+      {group && <h3 class="mt-8 text-lg font-semibold">{group}</h3>}
+      <div class="mt-5 grid gap-5 md:grid-cols-2">
+        {diagrams!.map(({src, preview, title, alt, caption}, index) => (
+          <figure class:list={["border border-(--border-color) rounded-xl overflow-hidden", !index && (!group || diagrams!.length % 2 === 1) && "md:col-span-2"]}>
+            <a href={src} data-diagram class="block group">
+              <img src={preview ?? src} alt={alt} loading="lazy" class="w-full bg-white p-2 object-contain aspect-video" />
+              <span class="flex justify-between gap-2 px-4 pt-4 font-semibold">
+                {title}
+                <span class="text-(--accent-cyan) font-mono text-sm group-hover:underline">{es ? "Ampliar" : "Expand"} ↗</span>
+              </span>
+            </a>
+            <figcaption class="p-4 pt-2 text-sm text-(--text-secondary)">{caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  ))}
   <dialog id="diagram-view" aria-label={es ? "Visor de diagramas" : "Diagram viewer"}>
     <div class="flex justify-center items-center gap-4 h-16">
       <button aria-label={es ? "Alejar" : "Zoom out"}>−</button>
