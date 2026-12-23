@@ -4,6 +4,7 @@ title: "Arquitectura"
 icon: "architecture"
 order: 4
 skills:
+  - "SOLID y patrones de diseño"
   - "Microservicios orientados a eventos"
   - "Kafka · RabbitMQ (básico)"
   - "Patrones CQRS, Outbox y Saga"

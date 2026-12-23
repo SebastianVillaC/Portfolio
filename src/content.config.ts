@@ -22,6 +22,13 @@ const projects = defineCollection({
       securityFeatures: z.array(z.string()).optional(),
       github: z.string().nullable().optional(),
       demo: z.string().optional().nullable(),
+      diagrams: z.array(z.object({
+        src: z.string(),
+        preview: z.string().optional(),
+        title: z.string(),
+        alt: z.string(),
+        caption: z.string(),
+      })).optional(),
       image: image().optional(),
     }),
 });

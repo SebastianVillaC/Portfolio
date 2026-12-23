@@ -1,4 +1,5 @@
 ---
+import Diagrams from "./Diagrams.astro";
 import { render, type CollectionEntry } from "astro:content";
 import DetailLayout from "../layouts/DetailLayout.astro";
 import { getLang, useTranslations, withBase } from "../i18n/utils";
@@ -84,4 +85,5 @@ const catalogHref = withBase(lang === "en" ? "/en/projects" : "/projects");
       </>
     )}
   </div>
+  {data.diagrams?.length ? <Diagrams items={data.diagrams} /> : null}
 </DetailLayout>

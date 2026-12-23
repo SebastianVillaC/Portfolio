@@ -33,14 +33,17 @@ export const ui = {
     // Hero
     "hero.status": "Disponible desde enero de 2027",
     "hero.titleLine1": "Desarrollador de Software",
-    "hero.titleLine2": "y entusiasta de la ciberseguridad",
+    "hero.titleLine2": "Backend · Sistemas distribuidos · Entusiasta de la ciberseguridad",
     "hero.description":
-      "Desarrollo aplicaciones web e internas y backends con arquitectura limpia, pruebas automatizadas, CI/CD y observabilidad. Hoy investigo la explicabilidad de modelos de lenguaje (LLM) en el ITM, y la ciberseguridad es mi otro gran interés.",
+      "Desarrollo aplicaciones web e internas y backends con arquitectura limpia, pruebas automatizadas, CI/CD y observabilidad. En el ITM investigué cómo explicar las respuestas de los modelos de lenguaje (LLM).",
     "hero.actionsAriaLabel": "Acciones principales",
 
     // Terminal del hero
-    "terminal.now1": "Joven Investigador @ ITM · explicabilidad de LLM",
-    "terminal.now2": "Ingeniería de Sistemas (en curso) @ ITM",
+    "terminal.role": "Desarrollador de software",
+    "terminal.data": "Datos",
+    "terminal.ai": "IA / LLM",
+    "terminal.now1": "Estudiante de Ingeniería de Sistemas @ ITM",
+    "terminal.now2": "En búsqueda de oportunidades profesionales",
     "terminal.observability": "Observabilidad",
     "hero.ctaProjects": "Ver proyectos",
     "hero.ctaContact": "Contactarme",
@@ -49,7 +52,7 @@ export const ui = {
     "about.heading": "Sobre mí",
     "about.imageAlt": "Imagen Sebastian Villa - Sobre mí",
     "about.paragraph":
-      "Soy desarrollador de software en Medellín, con experiencia en aplicaciones web e internas, automatización de procesos y soporte a aplicaciones empresariales. En P&G desarrollé aplicaciones internas y automatizaciones, y apoyé la administración de accesos en Active Directory y la adopción de buenas prácticas de ciberseguridad alineadas con CISSP.\n\nHoy soy Joven Investigador en el ITM, donde estudio la explicabilidad de modelos de lenguaje (LLM) aplicados a texto clínico mediante métodos de atribución de características. En paralelo construyo proyectos con TypeScript (NestJS, React, Next.js) y Java (Spring Boot): microservicios orientados a eventos con Kafka, observabilidad con OpenTelemetry y Grafana, y CI/CD con GitHub Actions y Docker.\n\nSoy Tecnólogo en Desarrollo de Software y estudiante de Ingeniería de Sistemas en el ITM. Me interesa la ciberseguridad, en especial el análisis de vulnerabilidades y la seguridad ofensiva, que practico en laboratorios de TryHackMe y Hack The Box. Hablo español (nativo) e inglés (intermedio, B1).",
+      "Soy desarrollador de software en Medellín, con experiencia en aplicaciones web e internas, automatización de procesos y soporte a aplicaciones empresariales. En P&G desarrollé aplicaciones internas y automatizaciones, y apoyé la administración de accesos en Active Directory y la adopción de buenas prácticas de ciberseguridad alineadas con CISSP.\n\nComo Joven Investigador en el ITM, estudié la explicabilidad de modelos de lenguaje (LLM) aplicados a texto clínico mediante métodos de atribución de características. También desarrollo proyectos con TypeScript (NestJS, React, Next.js) y Java (Spring Boot): microservicios orientados a eventos con Kafka, observabilidad con OpenTelemetry y Grafana, y CI/CD con GitHub Actions y Docker.\n\nSoy Tecnólogo en Desarrollo de Software y estudiante de Ingeniería de Sistemas en el ITM. Me interesa la ciberseguridad, en especial el análisis de vulnerabilidades y la seguridad ofensiva, que practico en laboratorios de TryHackMe y Hack The Box. Hablo español (nativo) e inglés (intermedio, B1).",
     "about.stat1Value": "2",
     "about.stat1Label": "Roles profesionales: P&G e ITM",
     "about.stat2Value": "450+ h",
@@ -183,15 +186,18 @@ export const ui = {
 
     // Hero
     "hero.status": "Available from January 2027",
-    "hero.titleLine1": "Software Developer",
-    "hero.titleLine2": "& Cybersecurity Enthusiast",
+    "hero.titleLine1": "Software Engineer",
+    "hero.titleLine2": "Backend · Distributed Systems · Cybersecurity Enthusiast",
     "hero.description":
-      "I build web and internal applications and backends with clean architecture, automated testing, CI/CD and observability. I currently research the explainability of large language models (LLMs) at ITM, and cybersecurity is my other big interest.",
+      "I build web and internal applications and backends with clean architecture, automated testing, CI/CD and observability. At ITM, I researched how to explain the responses of large language models (LLMs).",
     "hero.actionsAriaLabel": "Main actions",
 
     // Hero terminal
-    "terminal.now1": "Junior Researcher @ ITM · LLM explainability",
-    "terminal.now2": "Systems Engineering (in progress) @ ITM",
+    "terminal.role": "Software Engineer",
+    "terminal.data": "Data",
+    "terminal.ai": "AI / LLM",
+    "terminal.now1": "Systems Engineering student @ ITM",
+    "terminal.now2": "Seeking new career opportunities",
     "terminal.observability": "Observability",
     "hero.ctaProjects": "View projects",
     "hero.ctaContact": "Contact me",
@@ -200,7 +206,7 @@ export const ui = {
     "about.heading": "About me",
     "about.imageAlt": "Picture of Sebastian Villa - About me",
     "about.paragraph":
-      "I'm a software developer based in Medellín, with experience in web and internal applications, process automation and enterprise application support. At P&G I built internal applications and automations, and supported user access management in Active Directory and the adoption of cybersecurity good practices aligned with CISSP.\n\nI'm currently a Junior Researcher at ITM, where I study the explainability of large language models (LLMs) applied to clinical text using feature attribution methods. Alongside that, I build projects with TypeScript (NestJS, React, Next.js) and Java (Spring Boot): event-driven microservices with Kafka, observability with OpenTelemetry and Grafana, and CI/CD with GitHub Actions and Docker.\n\nI hold a Technology Degree in Software Development and I'm studying Systems Engineering at ITM. I'm interested in cybersecurity, especially vulnerability analysis and offensive security, which I practice in TryHackMe and Hack The Box labs. I speak Spanish (native) and English (intermediate, B1).",
+      "I'm a software engineer based in Medellín, with experience in web and internal applications, process automation and enterprise application support. At P&G I built internal applications and automations, and supported user access management in Active Directory and the adoption of cybersecurity good practices aligned with CISSP.\n\nAs a Junior Researcher at ITM, I studied the explainability of large language models (LLMs) applied to clinical text using feature attribution methods. I also build projects with TypeScript (NestJS, React, Next.js) and Java (Spring Boot): event-driven microservices with Kafka, observability with OpenTelemetry and Grafana, and CI/CD with GitHub Actions and Docker.\n\nI hold a Technology Degree in Software Development and I'm studying Systems Engineering at ITM. I'm interested in cybersecurity, especially vulnerability analysis and offensive security, which I practice in TryHackMe and Hack The Box labs. I speak Spanish (native) and English (intermediate, B1).",
     "about.stat1Value": "2",
     "about.stat1Label": "Professional roles: P&G and ITM",
     "about.stat2Value": "450+ h",

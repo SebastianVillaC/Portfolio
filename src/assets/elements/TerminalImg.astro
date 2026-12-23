@@ -7,6 +7,8 @@ const t = useTranslations(lang);
 const stack = [
   { label: "Full stack", value: "TypeScript · NestJS · React · Next.js" },
   { label: "Backend", value: "Java · Spring Boot · Kafka" },
+  { label: t("terminal.data"), value: "PostgreSQL · Redis · TimescaleDB" },
+  { label: t("terminal.ai"), value: "Python · PyTorch · Captum" },
   { label: t("terminal.observability"), value: "OpenTelemetry · Grafana · Prometheus" },
   { label: "CI/CD", value: "GitHub Actions · Docker" },
 ];
@@ -32,7 +34,7 @@ const stack = [
         <span class="text-(--text-secondary)">~</span>
         <span class="text-(--text-primary)">whoami</span>
       </div>
-      <div class="text-(--text-secondary)">sebastian-villa · Medellín, CO</div>
+      <div class="text-(--text-secondary)">Sebastian Villa · {t("terminal.role")} · Medellín, CO</div>
 
       <div class="flex gap-2 pt-2">
         <span class="text-(--accent-cyan)">➜</span>

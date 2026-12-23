@@ -4,8 +4,8 @@ type: "experience"
 title: "Joven Investigador"
 organization: "Instituto Tecnológico Metropolitano (ITM)"
 location: "Medellín, Colombia"
-period: "Feb 2026 – Dic 2026"
-start: "2026-02"
+period: "Mar 2026 – Dic 2026"
+start: "2026-03"
 end: "2026-12"
 role: "Investigación en inteligencia artificial · Explicabilidad de LLM"
 summary: "Investigación en explicabilidad de modelos de lenguaje (LLM) aplicados a texto clínico, con métodos de atribución de características y protocolos experimentales reproducibles."
@@ -28,6 +28,6 @@ links:
 
 ## Contexto
 
-Los modelos de lenguaje de gran escala (LLM) se están usando cada vez más sobre texto clínico, pero sus respuestas son difíciles de auditar. La investigación busca responder una pregunta concreta: **¿qué fragmentos de la entrada influyen realmente en la respuesta del modelo?**
+Los modelos de lenguaje de gran escala (LLM) se están usando cada vez más sobre texto clínico, pero sus respuestas son difíciles de auditar. La investigación buscó responder una pregunta concreta: **¿qué fragmentos de la entrada influyen realmente en la respuesta del modelo?**
 
-Para eso trabajo con métodos de atribución de características (*feature attribution*) y, sobre todo, con la evaluación de su **fidelidad**: que la explicación refleje de verdad el comportamiento del modelo y no solo parezca razonable.
+Para eso trabajé con métodos de atribución de características (*feature attribution*) y, sobre todo, con la evaluación de su **fidelidad**: que la explicación refleje de verdad el comportamiento del modelo y no solo parezca razonable.

@@ -4,6 +4,7 @@ title: "Seguridad y sistemas"
 icon: "shield"
 order: 8
 skills:
+  - "IAM · Gestión de permisos"
   - "Ciberseguridad y desarrollo seguro"
   - "OWASP Top 10"
   - "Redes (CCNA)"

@@ -8,5 +8,7 @@ skills:
   - "Git · GitHub"
   - "Claude Code · GitHub Copilot · Cursor"
   - "Codex · Amazon Q"
-  - "Power Platform"
+  - "OpenCode · Kiro CLI"
+  - "Power Apps · Power Automate"
+  - "Excel · VBA · Power Query"
 ---

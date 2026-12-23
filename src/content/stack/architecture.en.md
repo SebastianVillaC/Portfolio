@@ -4,6 +4,7 @@ title: "Architecture"
 icon: "architecture"
 order: 4
 skills:
+  - "SOLID and design patterns"
   - "Event-driven microservices"
   - "Kafka · RabbitMQ (basic)"
   - "CQRS, Outbox and Saga patterns"

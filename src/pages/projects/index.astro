@@ -16,7 +16,7 @@ const allProjects = (await getCollection("projects", (entry) => entry.data.lang 
 const usedCategories = new Set(allProjects.map((p) => p.data.category));
 
 const title = "Proyectos | Sebas.DevSec";
-const description = "Catálogo de proyectos de Sebastian Villa: aplicaciones full stack con NestJS y React, microservicios con Java/Spring Boot y Kafka, observabilidad y CI/CD.";
+const description = "Catálogo de proyectos de Sebastian Villa: aplicaciones full stack con NestJS y React, microservicios con Java/Spring Boot y Kafka, caché Redis, observabilidad y CI/CD.";
 ---
 
 <BaseLayout title={title} description={description}>

@@ -4,6 +4,7 @@ title: "Backend y datos"
 icon: "database"
 order: 2
 skills:
+  - "Express · Cache-aside e invalidación"
   - "Node.js · NestJS"
   - "Spring Boot (intermedio)"
   - "APIs REST"

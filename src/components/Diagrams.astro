@@ -1,0 +1,70 @@
+---
+import type { CollectionEntry } from "astro:content";
+interface Props {
+  items: NonNullable<CollectionEntry<"projects">["data"]["diagrams"]>;
+}
+const { items } = Astro.props;
+const es = Astro.currentLocale !== "en";
+---
+<section class="mt-10">
+  <h2>{es ? "Diagramas de arquitectura" : "Architecture diagrams"}</h2>
+  <div class="mt-5 grid gap-5 md:grid-cols-2">
+    {items.map(({src, preview, title, alt, caption}, index) => (
+      <figure class:list={["border border-(--border-color) rounded-xl overflow-hidden", !index && "md:col-span-2"]}>
+        <a href={src} data-diagram class="block group">
+          <img src={preview ?? src} alt={alt} loading="lazy" class="w-full bg-white p-2 object-contain aspect-video" />
+          <span class="flex justify-between gap-2 px-4 pt-4 font-semibold">
+            {title}
+            <span class="text-(--accent-cyan) font-mono text-sm group-hover:underline">{es ? "Ampliar" : "Expand"} ↗</span>
+          </span>
+        </a>
+        <figcaption class="p-4 pt-2 text-sm text-(--text-secondary)">{caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <dialog id="diagram-view" aria-label={es ? "Visor de diagramas" : "Diagram viewer"}>
+    <div class="flex justify-center items-center gap-4 h-16">
+      <button aria-label={es ? "Alejar" : "Zoom out"}>−</button>
+      <output>100%</output>
+      <button aria-label={es ? "Acercar" : "Zoom in"}>+</button>
+      <button autofocus>{es ? "Cerrar" : "Close"} ×</button>
+    </div>
+    <div tabindex="0" class="overflow-auto h-[calc(100dvh-4rem)]">
+      <img alt="" class="max-w-none object-contain" />
+    </div>
+  </dialog>
+</section>
+<style>
+  dialog { width:100vw; height:100dvh; max-width:none; max-height:none; background:white; color:#102339 }
+  button { cursor:pointer; padding:.5rem 1rem; border:1px solid; border-radius:.5rem }
+  :global(body:has(#diagram-view[open])) { overflow:hidden }
+</style>
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>("#diagram-view");
+  if (viewer) {
+    const img = viewer.querySelector("img")!;
+    const [minus, plus, close] = viewer.querySelectorAll("button");
+    let scale = 1;
+    function zoom(next: number) {
+      scale = Math.max(1, Math.min(10, next));
+      img.style.width = img.style.height = scale * 100 + "%";
+      viewer!.querySelector("output")!.value = scale * 100 + "%";
+      minus.disabled = scale === 1;
+      plus.disabled = scale === 10;
+    }
+    document.querySelectorAll<HTMLAnchorElement>("[data-diagram]").forEach(link => {
+      link.onclick = event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+        event.preventDefault();
+        img.src = link.href;
+        img.alt = link.querySelector("img")!.alt;
+        zoom(1);
+        viewer.showModal();
+        img.parentElement!.scrollTo(0,0);
+      };
+    });
+    minus.onclick = () => zoom(scale - 1);
+    plus.onclick = () => zoom(scale + 1);
+    close.onclick = () => viewer.close();
+  }
+</script>

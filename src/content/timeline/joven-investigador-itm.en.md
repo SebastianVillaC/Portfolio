@@ -4,8 +4,8 @@ type: "experience"
 title: "Junior Researcher"
 organization: "Instituto Tecnológico Metropolitano (ITM)"
 location: "Medellín, Colombia"
-period: "Feb 2026 – Dec 2026"
-start: "2026-02"
+period: "Mar 2026 – Dec 2026"
+start: "2026-03"
 end: "2026-12"
 role: "Artificial intelligence research · LLM explainability"
 summary: "Research on the explainability of large language models (LLMs) applied to clinical text, using feature attribution methods and reproducible experimental protocols."
@@ -28,6 +28,6 @@ links:
 
 ## Context
 
-Large language models (LLMs) are increasingly used on clinical text, but their answers are hard to audit. The research addresses a concrete question: **which parts of the input actually influence the model's response?**
+Large language models (LLMs) are increasingly used on clinical text, but their answers are hard to audit. The research addressed a concrete question: **which parts of the input actually influence the model's response?**
 
-To answer it I work with feature attribution methods and, above all, with evaluating their **faithfulness**: whether an explanation truly reflects the model's behaviour rather than just looking plausible.
+I applied feature attribution methods and evaluated their **faithfulness**: whether an explanation truly reflects the model's behaviour rather than just looking plausible.

@@ -20,6 +20,7 @@ securityFeatures:
   - "API Gateway NGINX con caché de autenticación y rate limiting."
 github: null
 demo: null
+diagrams: [{"src": "/diagrams/city.webp", "title": "CitySense · Contenedores C4", "alt": "Kafka distribuye las lecturas a persistencia, agregación y alertas. El panel consulta las proyecciones de Redis.", "caption": "Sigue una lectura desde el sensor hasta el panel o la notificación por correo.", "preview": "/diagrams/preview.webp"}]
 ---
 
 ## Contexto
@@ -53,3 +54,16 @@ Como desarrollador backend implementé la trazabilidad distribuida y la correlac
 - Pruebas unitarias con **JUnit**.
 - Documentación técnica con diagramas C4, ADRs y especificación de API.
 - Trabajo en equipo con **Scrum** y **Kanban**.
+
+## Qué ocurre con cada lectura
+
+NGINX delega la autenticación de la clave del sensor mediante `auth_request` y guarda temporalmente la decisión para reducir llamadas al servicio de autenticación. La ingesta valida la lectura, la publica en Kafka con el identificador del sensor como clave y devuelve `202 Accepted`. La confirmación indica aceptación para procesamiento, no persistencia definitiva.
+
+## Decisiones de arquitectura
+
+- **Kafka** mantiene el orden por sensor y permite que tres consumidores avancen a ritmos distintos. Si uno se retrasa, crece su cola de eventos pendientes.
+- **TimescaleDB** organiza las series temporales en una hipertabla. El consumidor escribe por lotes y evita duplicados al reprocesar mensajes.
+- **Redis y CQRS** separan las consultas de las escrituras. El panel usa sumas y conteos horarios precalculados. Durante la reconstrucción consulta `hourly_aggregates` y señala el modo degradado con `X-Data-Source: fallback`. Los resultados pueden quedar temporalmente atrasados.
+- **NGINX** centraliza límites de solicitudes y autenticación. La caché reduce latencia a cambio de una breve demora al revocar una clave.
+
+El motor de alertas evalúa ventanas por sensor y registra la alerta y su evento en una misma transacción. Un publicador lee el **outbox** y envía el evento a Kafka para que el servicio de notificaciones entregue el correo.

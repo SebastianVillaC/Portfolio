@@ -20,6 +20,7 @@ securityFeatures:
   - "NGINX API Gateway with authentication caching and rate limiting."
 github: null
 demo: null
+diagrams: [{"src": "/diagrams/city.webp", "title": "C4 containers", "alt": "Kafka routes readings to storage, aggregation and alert workers. Redis serves dashboard queries.", "caption": "Follow a reading from the sensor to a dashboard or email.", "preview": "/diagrams/preview.webp"}]
 ---
 
 ## Context
@@ -53,3 +54,16 @@ As a backend developer I implemented distributed tracing and log correlation, th
 - Unit tests with **JUnit**.
 - Technical documentation with C4 diagrams, ADRs and API specification.
 - Teamwork with **Scrum** and **Kanban**.
+
+## Following a reading
+
+NGINX delegates sensor key verification via `auth_request` and caches the result. Ingestion validates each reading, publishes it to Kafka keyed by sensor ID and returns `202 Accepted` before storage completes.
+
+## Architecture decisions
+
+- **Kafka** preserves order per sensor and lets consumers progress independently. Slow consumers accumulate a backlog.
+- **TimescaleDB** stores time series in a hypertable. The worker batches inserts and avoids duplicates during replay.
+- **Redis and CQRS** separate reads from writes. The dashboard reads hourly sums and counts. During recovery it queries `hourly_aggregates` and signals degraded mode with `X-Data-Source: fallback`. Results can temporarily lag behind ingestion.
+- **NGINX** centralizes rate limits and authentication. Caching reduces latency at the cost of a short delay when revoking a key.
+
+The alert engine evaluates per-sensor windows and records each alert and its event in one transaction. A publisher reads the **outbox** and forwards the event to Kafka for email delivery.

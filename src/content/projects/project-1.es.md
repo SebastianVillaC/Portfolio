@@ -7,7 +7,7 @@ description: |
 tech: ["Astro", "Tailwind CSS v4", "TypeScript", "i18n", "GitHub Actions"]
 category: "fullstack"
 featured: false
-order: 4
+order: 5
 role: "Proyecto personal"
 highlights:
   - "Sitio 100% estático generado con Astro, con muy poco JavaScript en el cliente."
