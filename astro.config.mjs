@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-const site = process.env.SITE_URL || 'https://portfolio-cdug1a.amplify.app';
+const site = process.env.SITE_URL || 'https://sebastian.binaryworks.dev';
 
 // https://astro.build/config
 export default defineConfig({
