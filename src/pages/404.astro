@@ -13,6 +13,10 @@ const description = "Error 404: La página que buscas no existe o ha sido bloque
 ---
 
 <BaseLayout title={title} description={description} robots="noindex, nofollow">
+  <!-- Amplify serves this page for every unknown path; send English ones to the English 404 -->
+  <script is:inline define:vars={{ enPrefix: withBase("/en/"), en404: withBase("/en/404/") }}>
+    if (location.pathname.startsWith(enPrefix)) location.replace(en404);
+  </script>
   <Header />
 
   <main id="main-content" class="px-6 py-16 md:py-28 max-w-4xl mx-auto flex-1 flex flex-col items-center justify-center text-center">
