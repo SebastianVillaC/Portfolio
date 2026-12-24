@@ -3,8 +3,8 @@ lang: "es"
 title: "Portafolio personal DevSec"
 description: |
     Sitio web personal desarrollado con Astro, TypeScript y Tailwind CSS.
-    Bilingüe (español / inglés), con temas oscuro y claro accesibles y despliegue automatizado en GitHub Pages.
-tech: ["Astro", "Tailwind CSS v4", "TypeScript", "i18n", "GitHub Actions"]
+    Bilingüe (español / inglés), con temas oscuro y claro accesibles y despliegue automatizado en AWS Amplify.
+tech: ["Astro", "Tailwind CSS v4", "TypeScript", "i18n", "AWS Amplify"]
 category: "fullstack"
 featured: false
 order: 5
@@ -37,7 +37,7 @@ Portfolio Architecture:
 │   ├── content.config.ts (Tipado estricto con Zod para proyectos, blog, stack y certs)
 │   ├── components/ (Componentes desacoplados e independientes)
 │   └── pages/ (Rutas dinámicas y estáticas para ES/EN)
-└── .github/workflows/deploy.yml (Pipeline automatizado de CI/CD para GitHub Pages)
+└── amplify.jsonc (Build y despliegue automático en AWS Amplify)
 ```
 
 ### Principales decisiones de ingeniería
